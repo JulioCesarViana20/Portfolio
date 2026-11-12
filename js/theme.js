@@ -1,49 +1,66 @@
-const THEME_STORAGE_KEY = "portfolio-theme";
+/*
+ * Tema claro/escuro. O tema salvo já é aplicado por um script inline no <head>
+ * (antes do primeiro paint); aqui ficam o botão e a sincronização.
+ * Sem tema salvo, o CSS segue prefers-color-scheme.
+ */
+(function () {
+  "use strict";
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-}
+  const STORAGE_KEY = "portfolio-theme";
+  const THEME_COLORS = { light: "#f5f6fb", dark: "#070a18" };
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-function updateThemeButton(theme) {
-  const toggle = document.querySelector("[data-theme-toggle]");
-
-  if (!toggle) {
-    return;
+  function storedTheme() {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === "dark" || value === "light" ? value : null;
+    } catch (error) {
+      return null;
+    }
   }
 
-  const icon = toggle.querySelector(".theme-toggle__icon");
-  toggle.setAttribute("aria-pressed", String(theme === "dark"));
-
-  if (icon) {
-    icon.textContent = theme === "dark" ? "☀︎" : "☾";
-  }
-}
-
-function initializeTheme() {
-  const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const theme = storedTheme || (prefersDark ? "dark" : "light");
-
-  applyTheme(theme);
-  updateThemeButton(theme);
-}
-
-function toggleTheme() {
-  const currentTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(currentTheme);
-  localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
-  updateThemeButton(currentTheme);
-}
-
-function initThemeToggle() {
-  const toggle = document.querySelector("[data-theme-toggle]");
-
-  if (!toggle) {
-    return;
+  function currentTheme() {
+    return root.getAttribute("data-theme") || (systemDark.matches ? "dark" : "light");
   }
 
-  toggle.addEventListener("click", toggleTheme);
-}
+  function sync(theme, explicit) {
+    const toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+    if (explicit) {
+      document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+        meta.setAttribute("content", THEME_COLORS[theme]);
+      });
+    }
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+  }
 
-initializeTheme();
-initThemeToggle();
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch (error) {
+      // Sem storage (modo privado/bloqueado): o tema vale só para esta visita.
+    }
+    sync(theme, true);
+  }
+
+  function init() {
+    sync(currentTheme(), Boolean(storedTheme()));
+
+    const toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", () => setTheme(currentTheme() === "dark" ? "light" : "dark"));
+    }
+
+    systemDark.addEventListener("change", () => {
+      if (!root.hasAttribute("data-theme")) {
+        sync(currentTheme(), false);
+      }
+    });
+  }
+
+  init();
+})();

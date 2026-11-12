@@ -1,136 +1,217 @@
+/*
+ * Conteúdo do portfólio. O script.js lê estes globais e monta as seções.
+ *
+ * Nome, cargo, resumo e contatos também estão escritos direto no index.html
+ * (para o site funcionar sem JavaScript e para buscadores). Ao mudar esses
+ * campos aqui, atualize o index.html também.
+ */
+
 const profile = {
   name: "Julio Cesar",
-  title: "Desenvolvedor Fullstack  |  UI&UX Engineer  | Cybersegurança",
-  description:
-    "Crio interfaces modernas, rápidas e acessíveis com foco em experiência do usuário, performance e estética premium.",
-  about:
+  role: "Desenvolvedor Full Stack (Node.js), criador do FixFlow",
+  summary:
+    "Desenvolvo aplicações web de ponta a ponta com Node.js e JavaScript. Hoje mantenho o FixFlow, um SaaS de gestão para pequenas empresas em produção.",
+  availability: {
+    title: "Aberto a vagas (CLT/PJ) e freelas.",
+    text: "Projeto atual: FixFlow, SaaS em produção."
+  },
+  about: [
     "Desenvolvedor em constante evolução, direcionando minha carreira para Back-end e Cibersegurança. Meu objetivo é me especializar na construção da lógica por trás das aplicações, desenvolvendo APIs, gerenciando bancos de dados, projetando arquiteturas escaláveis e aplicando boas práticas de segurança. Embora possua sólidos conhecimentos em HTML, CSS e JavaScript para desenvolvimento de interfaces, meu maior interesse está na engenharia de software e na proteção de sistemas, buscando criar soluções confiáveis, eficientes e seguras.",
-  photo: "assets/images/profile.png",
-  banner: "assets/images/banner.svg",
-  resume: "assets/curriculo.pdf",
+    "Hoje meu principal projeto é o FixFlow, um SaaS de gestão para pequenas empresas que criei sozinho e mantenho em produção. Cuido do produto, do banco de dados e do deploy; o código é desenvolvido com o Claude Code."
+  ],
+  // Indicadores do "Sobre". Só números confirmados.
+  stats: [
+    { value: "1", label: "SaaS em produção" },
+    { value: "3", label: "projetos com pagamento integrado (Mercado Pago)" }
+  ],
+  photo: {
+    src: "assets/images/profile-800.webp",
+    srcset: "assets/images/profile-480.webp 480w, assets/images/profile-800.webp 800w",
+    width: 800,
+    height: 1000
+  },
+  // Deixe vazio para esconder o botão de currículo.
+  resume: "",
   social: {
     github: "https://github.com/JulioCesarViana20",
     linkedin: "https://www.linkedin.com/in/julio-cesar-582632360/",
     instagram: "https://www.instagram.com/julio_3zar/",
-    email: "juliotech520@gmail.com"
+    email: "juliotech520@gmail.com",
+    whatsapp:
+      "https://wa.me/5562998579540?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20seu%20trabalho!"
   }
 };
 
-const skills = [
+const skillGroups = [
   {
-    name: "HTML",
-    level: "Avançado",
-    percentage: 90
+    title: "Uso no dia a dia",
+    items: ["JavaScript", "Node.js", "HTML", "CSS", "Git/GitHub", "Claude Code"]
   },
   {
-    name: "CSS",
-    level: "Avançado",
-    percentage: 90
+    title: "Já usei",
+    items: ["Express", "Vite", "Mercado Pago", "Resend", "Groq", "API do Claude", "Render", "Python", "MySQL"]
   },
   {
-    name: "JavaScript",
-    level: "Avançado",
-    percentage: 85
-  },
-  {
-    name: "Node.js",
-    level: "Intermediário",
-    percentage: 65
-  },
-  {
-    name: "Python",
-    level: "Básico",
-    percentage: 20
-  },
-  {
-    name: "Cibersegurança",
-    level: "Básico",
-    percentage: 20
-  },
-   {
-    name: "MYSQL",
-    level: "Básico",
-    percentage: 20
+    title: "Estudando",
+    items: ["Cibersegurança"]
   }
 ];
 
+/*
+ * Campos de cada projeto:
+ *   featured    true = card grande em destaque (use em um projeto só)
+ *   status      selo exibido no card (ex.: "Em produção"); vazio = sem selo
+ *   year, role  linha de metadados; vazios são omitidos
+ *   highlights  lista de pontos principais
+ *   image       { src, width, height } ou null para card sem imagem
+ *   github      vazio = o botão de GitHub some
+ *   privateCode true = mostra "Código privado" no lugar do GitHub
+ *   demo        link da demo; demoNote = aviso curto abaixo dos botões
+ */
 const projects = [
   {
-    title: "Tuba Brasil",
-    description: "Uma loja online de camisas e produtos de moda com foco em experiência do usuário e performance, feita apenas com HTML, CSS, JavaScript e Node.js.",
-    image: "assets/images/tuba.png",
-    technologies: ["HTML", "CSS", "JavaScript", "Node.js"],
-    github: "https://github.com/JulioCesarViana20/Tuba-Brasil",
-    demo: "https://tuba-brasil.onrender.com/",
-    tags: ["UI", "Landing Page", "Performance"]
+    title: "FixFlow",
+    featured: true,
+    status: "Em produção",
+    year: "2026",
+    role: "Criador: produto, banco de dados e deploy. Código desenvolvido com Claude Code.",
+    description:
+      "Plataforma de gestão para pequenas empresas, com um módulo de finanças pessoais.",
+    highlights: [
+      "Demandas, clientes, vendas, compras, estoque e financeiro",
+      "Relatórios e equipe com permissões",
+      "Módulo de finanças pessoais",
+      "Cadastro por voz (Groq + API do Claude)",
+      "Assinaturas pelo Mercado Pago e e-mails pelo Resend",
+      "Interface em português, inglês e espanhol"
+    ],
+    technologies: ["JavaScript", "Vite", "Node.js", "Mercado Pago", "Resend", "Groq", "API do Claude", "Render"],
+    // Placeholder até chegarem as capturas (assets/images/fixflow-*.png).
+    image: { src: "assets/images/fixflow-placeholder.svg", width: 1200, height: 750 },
+    github: "",
+    privateCode: true,
+    demo: "https://fixflow.app.br",
+    demoLabel: "fixflow.app.br"
   },
   {
     title: "Connect Life",
-    description: "ConnectLife é uma plataforma de e-commerce especializada na venda de smartphones, acessórios e dispositivos eletrônicos, e foi criada de maneira desafiadora com integração de pagamento com a API do Mercado Pago.",
-    image: "assets/images/ConnectL.png",
-    technologies: ["HTML", "CSS", "JavaScript", "Node.js"],
+    featured: false,
+    status: "",
+    year: "",
+    role: "",
+    description:
+      "E-commerce de smartphones e acessórios, com página de detalhes, carrinho e pagamento pelo Mercado Pago.",
+    highlights: [
+      "Checkout Pro do Mercado Pago para um produto ou para o carrinho inteiro",
+      "Backend em Node.js com Express",
+      "Catálogo carregado de um arquivo JSON"
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "Mercado Pago"],
+    image: { src: "assets/images/connect-life.webp", width: 572, height: 335 },
     github: "https://github.com/JulioCesarViana20/ConnectLifeEletronics",
+    privateCode: false,
     demo: "https://connectlifeeletronics.onrender.com/",
-    tags: ["Dashboard", "DataBase", "UX"]
+    demoNote: "Hospedado no plano gratuito do Render: a primeira abertura pode levar uns 30 segundos."
   },
-
-   {
-    title: "ECMAjs",
-    description: "Um treinamento básico sobre os tipos de exportação e importação no JavaScript, buscando obter um código limpo e funcional para aplicações futuras.",
-    image: "assets/images/ecma.png",
+  {
+    title: "Tuba Brasil",
+    featured: false,
+    status: "",
+    year: "",
+    role: "",
+    description:
+      "Loja de camisas com catálogo, carrinho e pagamento pelo Mercado Pago, mais um painel administrativo para gerenciar os produtos.",
+    highlights: [
+      "Pagamento por Checkout Pro e Pix via API do Mercado Pago",
+      "Painel admin com login e sessão em cookie HttpOnly",
+      "Servidor em Node.js sem framework, com testes em node:test"
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Mercado Pago"],
+    image: { src: "assets/images/tuba-brasil.webp", width: 573, height: 324 },
+    github: "https://github.com/JulioCesarViana20/Tuba-Brasil",
+    privateCode: false,
+    demo: "https://tuba-brasil.onrender.com/",
+    demoNote: "Hospedado no plano gratuito do Render: a primeira abertura pode levar uns 30 segundos."
+  },
+  {
+    title: "PDFtransformer",
+    featured: false,
+    status: "",
+    year: "",
+    role: "",
+    description:
+      "Converte imagens em PDF direto no navegador, com pré-visualização das imagens escolhidas.",
+    highlights: [
+      "Geração do PDF no navegador com jsPDF",
+      "Script em Python (fpdf) que faz a mesma conversão a partir de uma pasta"
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "jsPDF", "Python"],
+    image: null,
+    github: "https://github.com/JulioCesarViana20/PDFtransformer",
+    privateCode: false,
+    demo: "https://juliocesarviana20.github.io/PDFtransformer/"
+  },
+  {
+    title: "shopping-cart-on-terminal",
+    featured: false,
+    status: "",
+    year: "",
+    role: "",
+    description:
+      "Carrinho de compras no terminal: adicionar e remover produtos, mudar quantidades e calcular o total.",
+    highlights: [],
     technologies: ["JavaScript", "Node.js"],
-    github: "https://github.com/JulioCesarViana20/ECMAjs",
-    demo: "https://github.com/JulioCesarViana20/ECMAjs",
-    tags: ["Node.js", "export", "import"]
-  },
-   {
-    title: "ModulesJavascript",
-    description: "Este repositório contém módulos JavaScript projetados para melhorar a organização, a reutilização e a manutenibilidade do código. Cada módulo concentra-se em uma funcionalidade específica e pode ser facilmente integrado a diferentes projetos.",
-    image: "assets/images/modules.png",
-    technologies: ["JavaScript", "Node.js"],
-    github: "https://github.com/JulioCesarViana20/ModulesJavascript",
-    demo: "https://github.com/JulioCesarViana20/ModulesJavascript",
-    tags: ["Node.js", "Modules", "Modularization"]
-  },
-   {
-    title: "Mario Kart on terminal",
-    description: "Uma recriação do clássico Mario Kart no terminal usando JavaScript. O projeto simula corridas entre personagens com atributos únicos, colocando em prática lógica de programação, módulos e conceitos do Node.js.",
-    image: "assets/images/mariokart.jpg",
-    technologies: [ "JavaScript", "Node.js"],
-    github: "https://github.com/JulioCesarViana20/mario-kart",
-    demo: "https://github.com/JulioCesarViana20/mario-kart",
-    tags: ["Node.js", "Basic", "Javascript"]
-  },
-   {
-    title: "Pokedex",
-    description: "Um simples projeto de pokeApi, com ajuda da DIO. no qual foi utilizado JavaScript, Html e CSS.(com API e banco de dados).",
-    image: "assets/images/pokedex.webp",
-    technologies: ["HTML", "CSS", "JavaScript", "Node.js"],
-    github: "https://github.com/JulioCesarViana20/Pokedex",
-    demo: "https://juliocesarviana20.github.io/Pokedex/",
-    tags: ["Node.js", "export", "import"]
-  },
- 
+    image: null,
+    github: "https://github.com/JulioCesarViana20/shopping-cart-on-terminal",
+    privateCode: false,
+    demo: ""
+  }
 ];
 
+// Bloco "Estudos": lista simples, sem card.
+const studies = [
+  {
+    title: "ECMAjs",
+    description: "Tipos de export e import em módulos JavaScript.",
+    github: "https://github.com/JulioCesarViana20/ECMAjs"
+  },
+  {
+    title: "ModulesJavascript",
+    description: "Módulos para praticar organização e reutilização de código.",
+    github: "https://github.com/JulioCesarViana20/ModulesJavascript"
+  },
+  {
+    title: "Mario Kart no terminal",
+    description: "Corrida simulada no terminal com Node.js, praticando lógica e módulos.",
+    github: "https://github.com/JulioCesarViana20/mario-kart"
+  },
+  {
+    title: "Pokedex",
+    description: "Consumo da PokeAPI com HTML, CSS e JavaScript, feito com a DIO.",
+    github: "https://github.com/JulioCesarViana20/Pokedex",
+    demo: "https://juliocesarviana20.github.io/Pokedex/"
+  },
+  {
+    title: "train-logic",
+    description: "Desafio de lógica da DIO: classificar jogadores pelo desempenho.",
+    github: "https://github.com/JulioCesarViana20/train-logic"
+  }
+];
+
+// details: deixe [] até ter o texto real de cada experiência.
 const experiences = [
   {
-    role: "Back-End Developer(full stack); cybersecurity enthusiast",
-    company: "Freelancer",
-    period: "2023 — Atual",
-    details: [
-      "Otimizei performance e acessibilidade em projetos de back-end, garantindo qualidade e eficiência do código para melhorar a experiência do usuário e a usabilidade do site.",
-      "Colaborei com designers e times de produto para manter consistência visual."
-    ]
+    role: "Criador",
+    company: "FixFlow",
+    period: "2026 — atual",
+    link: "https://fixflow.app.br",
+    details: []
   },
   {
     role: "Front-End Developer",
     company: "ctrlPlay",
     period: "2021 — 2023",
-    details: [
-      "Implantei animações e microinterações com um visual sofisticado.",
-      "Aumentei a qualidade percebida das interfaces com refinamento visual contínuo."
-    ]
+    details: []
   }
 ];
 
@@ -139,41 +220,37 @@ const certificates = [
     name: "Lógica de Programação",
     institution: "DIO / Digital Innovation One",
     date: "2025",
-    description: "Curso introdutório com foco em lógica, algoritmos e estruturação de soluções de programação.",
-    image: "assets/images/Logica.png"
+    description:
+      "Curso introdutório com foco em lógica, algoritmos e estruturação de soluções de programação.",
+    image: { src: "assets/images/cert-logica.webp", width: 772, height: 506 }
   },
   {
     name: "JavaScript",
     institution: "DIO / Digital Innovation One",
     date: "2025",
-    description: "Certificação focada nos principais conceitos da linguagem, incluindo variáveis, funções, objetos, arrays, manipulação do DOM, eventos, lógica de programação, consumo de APIs e desenvolvimento de aplicações interativas utilizando boas práticas de programação.",
-    image: "assets/images/js.png"
+    description:
+      "Certificação focada nos principais conceitos da linguagem, incluindo variáveis, funções, objetos, arrays, manipulação do DOM, eventos, lógica de programação, consumo de APIs e desenvolvimento de aplicações interativas utilizando boas práticas de programação.",
+    image: { src: "assets/images/cert-javascript.webp", width: 798, height: 521 }
   }
 ];
 
 const timeline = [
   {
     year: "2026",
-    title: "Foco em API's e integração de sistemas",
-    description: "Conexão com APIs de terceiros e desenvolvimento de sistemas integrados com bancos de dados."
+    title: "Lançamento do FixFlow",
+    description: "SaaS de gestão para pequenas empresas, em produção."
   },
   {
-    year: "2025",
-    title: "Desenvolvimento de sistemas de alto impacto",
-    description: "ENTENDIMENTO de desenvolvimento de interfaces de alto impacto para clientes de tecnologia e produtos SaaS."
-    
-  },
-  {
-    year: "2024",
-    title: "Especialização em UX/UI",
-    description: "Aprofundei estudos em pesquisa de usuários, padrões visuais e interação."
+    year: "2021",
+    title: "Front-End Developer na ctrlPlay",
+    description: ""
   }
 ];
 
-const contacts = {
-    github: "https://github.com/JulioCesarViana20",
-    linkedin: "https://www.linkedin.com/in/julio-cesar-582632360/",
-    instagram: "https://www.instagram.com/julio_3zar/",
-    email: "juliotech520@gmail.com",
-    whatsapp: "https://wa.me/5562998579540?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20seu%20trabalho!"
-};
+const contacts = [
+  { key: "email", label: "E-mail", value: profile.social.email, href: `mailto:${profile.social.email}` },
+  { key: "whatsapp", label: "WhatsApp", value: "Enviar mensagem", href: profile.social.whatsapp },
+  { key: "linkedin", label: "LinkedIn", value: "julio-cesar-582632360", href: profile.social.linkedin },
+  { key: "github", label: "GitHub", value: "JulioCesarViana20", href: profile.social.github },
+  { key: "instagram", label: "Instagram", value: "@julio_3zar", href: profile.social.instagram }
+];

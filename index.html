@@ -1,161 +1,254 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfólio profissional de Julio Cesar, desenvolvedor Front-End especializado em UX/UI, interfaces modernas e experiências digitais elegantes." />
-    <meta name="keywords" content="portfólio, front-end, UX/UI, desenvolvimento web, JavaScript, CSS, HTML" />
-    <meta property="og:title" content="Julio Cesar | Portfólio" />
-    <meta property="og:description" content="Portfólio moderno, elegante e responsivo com foco em experiências digitais premium." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Julio Cesar | Desenvolvedor Full Stack (Node.js), criador do FixFlow</title>
+    <meta name="description" content="Julio Cesar, desenvolvedor Full Stack (Node.js), criador do FixFlow: SaaS de gestão para pequenas empresas em produção. Projetos com Node.js, JavaScript e Mercado Pago." />
+    <meta name="keywords" content="Julio Cesar, desenvolvedor full stack, Node.js, JavaScript, FixFlow, SaaS, Mercado Pago, portfólio" />
+    <link rel="canonical" href="https://juliocesarvianaportifolio.me/" />
+    <meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070a18" media="(prefers-color-scheme: dark)" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/images/banner.svg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://juliocesarvianaportifolio.me/" />
+    <meta property="og:title" content="Julio Cesar | Desenvolvedor Full Stack (Node.js), criador do FixFlow" />
+    <meta property="og:description" content="Desenvolvedor Full Stack (Node.js), criador do FixFlow, SaaS de gestão para pequenas empresas em produção." />
+    <meta property="og:image" content="https://juliocesarvianaportifolio.me/assets/images/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Julio Cesar, desenvolvedor Full Stack (Node.js), criador do FixFlow" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+    <meta name="twitter:image" content="https://juliocesarvianaportifolio.me/assets/images/og-image.png" />
+
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
-    <title>Julio Cesar | Portfólio</title>
+
+    <script>
+      // Antes do primeiro paint: marca que há JS e aplica o tema salvo (evita piscar).
+      (function () {
+        var root = document.documentElement;
+        root.classList.remove("no-js");
+        root.classList.add("js");
+        try {
+          var theme = localStorage.getItem("portfolio-theme");
+          if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
+        } catch (error) {}
+      })();
+    </script>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.min.js" } }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Julio Cesar",
+        "url": "https://juliocesarvianaportifolio.me/",
+        "image": "https://juliocesarvianaportifolio.me/assets/images/profile-800.webp",
+        "jobTitle": "Desenvolvedor Full Stack (Node.js)",
+        "description": "Desenvolvedor Full Stack (Node.js), criador do FixFlow.",
+        "email": "mailto:juliotech520@gmail.com",
+        "knowsAbout": ["JavaScript", "Node.js", "HTML", "CSS"],
+        "sameAs": [
+          "https://github.com/JulioCesarViana20",
+          "https://www.linkedin.com/in/julio-cesar-582632360/",
+          "https://www.instagram.com/julio_3zar/"
+        ]
+      }
+    </script>
+    <script src="js/data.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/script.js" defer></script>
   </head>
   <body>
-    <div class="loader" aria-hidden="true">
-      <div class="loader__ring"></div>
-    </div>
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.5 6.5h.01"/></g></symbol>
+      <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12 7-7 7 7M12 19V5"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    </svg>
 
-    <div class="scroll-progress" data-scroll-progress></div>
-    <button class="back-to-top" data-back-to-top aria-label="Voltar ao topo">↑</button>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="brand" href="#hero" aria-label="Voltar ao início">JC</a>
+      <div class="site-header__bar">
+        <a class="brand" href="#hero" aria-label="Julio Cesar, voltar ao início">JC</a>
 
-      <button class="menu-toggle" type="button" data-menu-toggle aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <ul class="site-nav__list" data-nav-list>
+            <li><a href="#hero" aria-current="true">Início</a></li>
+            <li data-requires-js><a href="#about">Sobre</a></li>
+            <li data-requires-js><a href="#skills">Habilidades</a></li>
+            <li data-requires-js><a href="#projects">Projetos</a></li>
+            <li data-requires-js><a href="#experience">Experiência</a></li>
+            <li data-requires-js><a href="#certificates">Certificados</a></li>
+            <li data-requires-js><a href="#timeline">Linha do tempo</a></li>
+            <li><a href="#contact">Contato</a></li>
+          </ul>
+        </nav>
 
-      <nav id="site-nav" class="nav-links" data-nav-links aria-label="Navegação principal">
-        <a href="#hero" class="active">Início</a>
-        <a href="#about">Sobre</a>
-        <a href="#skills">Habilidades</a>
-        <a href="#projects">Projetos</a>
-        <a href="#experience">Experiência</a>
-        <a href="#certificates">Certificados</a>
-        <a href="#timeline">Linha do tempo</a>
-        <a href="#contact">Contato</a>
-      </nav>
-
-      <button class="theme-toggle" data-theme-toggle aria-label="Alternar tema" aria-pressed="false">
-        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
-        <span class="sr-only">Alternar tema</span>
-      </button>
+        <div class="site-header__actions">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Tema escuro">
+            <svg class="icon theme-toggle__moon" aria-hidden="true"><use href="#i-moon" /></svg>
+            <svg class="icon theme-toggle__sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          </button>
+          <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <div class="mobile-menu-backdrop" data-mobile-backdrop aria-hidden="true"></div>
+    <!-- Fora do header de propósito: o backdrop-filter do header viraria o
+         bloco de contenção de um filho position:fixed. -->
+    <div id="mobile-menu" class="drawer" data-drawer role="dialog" aria-modal="true" aria-label="Menu" hidden>
+      <div class="drawer__backdrop" data-drawer-close></div>
+      <div class="drawer__panel">
+        <button class="icon-button drawer__close" type="button" data-drawer-close aria-label="Fechar menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+        <nav aria-label="Menu">
+          <ul class="drawer__list" data-drawer-list></ul>
+        </nav>
+      </div>
+    </div>
 
-    <main>
-      <section id="hero" class="hero section">
-        <div class="hero__content">
-          <p class="section-label">Portfólio profissional</p>
-          <h1 id="hero-title"></h1>
-          <p id="hero-description" class="hero__description"></p>
-          <div class="hero__actions">
-            <a class="btn btn--ghost" href="#projects">Ver projetos</a>
-          </div>
-          <div id="hero-social" class="social-links" aria-label="Redes sociais"></div>
-        </div>
-        <div class="hero__visual">
-          <div class="hero__image-frame">
-            <img id="hero-photo" src="assets/images/profile.png" alt="Foto de perfil" loading="eager" decoding="async" />
-          </div>
-          <div class="hero__panel">
-            <h2 id="hero-panel-title"></h2>
-            <p id="hero-panel-text"></p>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" class="section about">
-        <div class="section-heading">
-          <p class="section-label">Sobre mim</p>
-          <h2>Construindo experiências digitais com precisão, clareza e personalidade.</h2>
-        </div>
-        <div class="about__content">
-          <div id="about-content" class="about__text"></div>
-          <div class="about__highlights">
-            <div class="about__card">
-              <span>+3</span>
-              <p>Anos de experiência</p>
+    <main id="main">
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="hero__scene" data-hero-scene aria-hidden="true"></div>
+        <div class="hero__inner">
+          <div class="hero__content">
+            <h1 id="hero-title" class="hero__name" data-profile="name">Julio Cesar</h1>
+            <p class="hero__role" data-profile="role">Desenvolvedor Full Stack (Node.js), criador do FixFlow</p>
+            <p class="hero__summary" data-profile="summary">Desenvolvo aplicações web de ponta a ponta com Node.js e JavaScript. Hoje mantenho o FixFlow, um SaaS de gestão para pequenas empresas em produção.</p>
+            <div class="hero__actions" data-hero-actions>
+              <a class="btn btn--primary" href="#projects" data-requires-js>Ver projetos</a>
+              <a class="btn btn--ghost" href="#contact">Falar comigo</a>
             </div>
-            <div class="about__card">
-              <span>+3</span>
-              <p>Projetos REALMENTE profissionais entregues</p>
+            <ul class="social-links" data-social-list aria-label="Redes e contato">
+              <li><a class="icon-button" href="https://github.com/JulioCesarViana20" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a></li>
+              <li><a class="icon-button" href="https://www.linkedin.com/in/julio-cesar-582632360/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg></a></li>
+              <li><a class="icon-button" href="https://www.instagram.com/julio_3zar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre em nova aba)"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></a></li>
+              <li><a class="icon-button" href="mailto:juliotech520@gmail.com" aria-label="E-mail: juliotech520@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-email" /></svg></a></li>
+              <li><a class="icon-button" href="https://wa.me/5562998579540?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20seu%20trabalho!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (abre em nova aba)"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a></li>
+            </ul>
+          </div>
+
+          <div class="hero__visual">
+            <div class="hero__photo">
+              <img
+                src="assets/images/profile-800.webp"
+                srcset="assets/images/profile-480.webp 480w, assets/images/profile-800.webp 800w"
+                sizes="(min-width: 960px) 400px, (min-width: 600px) 360px, 80vw"
+                width="800"
+                height="1000"
+                alt="Ilustração de Julio Cesar"
+                fetchpriority="high"
+                decoding="async"
+                data-profile-photo
+              />
             </div>
-            <div class="about__card">
-              <span>100%</span>
-              <p>Foco em performance</p>
+            <div class="hero__status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div>
+                <p class="hero__status-title" data-profile="availability.title">Aberto a vagas (CLT/PJ) e freelas.</p>
+                <p class="hero__status-text" data-profile="availability.text">Projeto atual: FixFlow, SaaS em produção.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="skills" class="section">
-        <div class="section-heading">
-          <p class="section-label">Habilidades</p>
-          <h2>Competências técnicas com foco em qualidade e impacto.</h2>
+      <noscript>
+        <p class="section noscript-note">Projetos, habilidades e trajetória precisam de JavaScript para aparecer. O código dos projetos está no <a href="https://github.com/JulioCesarViana20">GitHub</a>.</p>
+      </noscript>
+
+      <section id="about" class="section" aria-labelledby="about-title" data-requires-js>
+        <h2 id="about-title" class="section-title">Sobre</h2>
+        <div class="about">
+          <div class="about__text" data-about-text></div>
+          <ul class="about__stats" data-about-stats></ul>
         </div>
-        <div id="skills-list" class="skills-grid"></div>
       </section>
 
-      <section id="projects" class="section">
-        <div class="section-heading">
-          <p class="section-label">Projetos</p>
-          <h2>Selecionados para mostrar visão, execução e atenção aos detalhes.</h2>
-        </div>
-        <div id="projects-grid" class="projects-grid"></div>
+      <section id="skills" class="section" aria-labelledby="skills-title" data-requires-js>
+        <h2 id="skills-title" class="section-title">Habilidades</h2>
+        <div class="skill-groups" data-skill-groups></div>
       </section>
 
-      <section id="experience" class="section">
-        <div class="section-heading">
-          <p class="section-label">Experiência</p>
-          <h2>Trabalhos que reforçam uma abordagem estratégica e prática.</h2>
+      <section id="projects" class="section" aria-labelledby="projects-title" data-requires-js>
+        <h2 id="projects-title" class="section-title">Projetos</h2>
+        <div data-projects-featured></div>
+        <div class="projects-grid" data-projects-grid></div>
+        <div class="projects-more" data-projects-more-wrap>
+          <h3 class="subsection-title">Outros projetos</h3>
+          <div class="projects-more__grid" data-projects-more></div>
         </div>
-        <div id="experience-list" class="experience-list"></div>
+        <div class="studies">
+          <h3 class="subsection-title">Estudos</h3>
+          <ul class="studies__list" data-studies></ul>
+        </div>
       </section>
 
-      <section id="certificates" class="section">
-        <div class="section-heading">
-          <p class="section-label">Certificados</p>
-          <h2>Aprendizado contínuo em tecnologia, design e segurança.</h2>
-        </div>
-        <div id="certificates-list" class="certificates-grid"></div>
+      <section id="experience" class="section" aria-labelledby="experience-title" data-requires-js>
+        <h2 id="experience-title" class="section-title">Experiência</h2>
+        <ol class="experience-list" data-experience></ol>
       </section>
 
-      <section id="timeline" class="section">
-        <div class="section-heading">
-          <p class="section-label">Linha do tempo</p>
-          <h2>Uma trajetória construída com consistência e evolução contínua.</h2>
-        </div>
-        <div id="timeline-list" class="timeline"></div>
+      <section id="certificates" class="section" aria-labelledby="certificates-title" data-requires-js>
+        <h2 id="certificates-title" class="section-title">Certificados</h2>
+        <div class="certificates-grid" data-certificates></div>
       </section>
 
-      <section id="contact" class="section contact">
-        <div class="section-heading">
-          <p class="section-label">Contato</p>
-          <h2>Vamos criar algo excepcional juntos.</h2>
-        </div>
-        <div id="contact-list" class="contact-list"></div>
+      <section id="timeline" class="section" aria-labelledby="timeline-title" data-requires-js>
+        <h2 id="timeline-title" class="section-title">Linha do tempo</h2>
+        <ol class="timeline" data-timeline></ol>
+      </section>
+
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="section-title">Contato</h2>
+        <p class="section-lead" data-profile="availability.title">Aberto a vagas (CLT/PJ) e freelas.</p>
+        <ul class="contact-list" data-contact-list>
+          <li><a class="contact-card" href="mailto:juliotech520@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-email" /></svg><span class="contact-card__label">E-mail</span><span class="contact-card__value">juliotech520@gmail.com</span></a></li>
+          <li><a class="contact-card" href="https://wa.me/5562998579540?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20seu%20trabalho!" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg><span class="contact-card__label">WhatsApp</span><span class="contact-card__value">Enviar mensagem</span><span class="sr-only">(abre em nova aba)</span></a></li>
+          <li><a class="contact-card" href="https://www.linkedin.com/in/julio-cesar-582632360/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg><span class="contact-card__label">LinkedIn</span><span class="contact-card__value">julio-cesar-582632360</span><span class="sr-only">(abre em nova aba)</span></a></li>
+          <li><a class="contact-card" href="https://github.com/JulioCesarViana20" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span class="contact-card__label">GitHub</span><span class="contact-card__value">JulioCesarViana20</span><span class="sr-only">(abre em nova aba)</span></a></li>
+          <li><a class="contact-card" href="https://www.instagram.com/julio_3zar/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg><span class="contact-card__label">Instagram</span><span class="contact-card__value">@julio_3zar</span><span class="sr-only">(abre em nova aba)</span></a></li>
+        </ul>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>© 2026 Julio Cesar. Todos os direitos reservados.</p>
+      <p>© <span data-year>2026</span> Julio Cesar</p>
     </footer>
 
-    <div class="image-modal" data-image-modal aria-hidden="true">
-      <button class="image-modal__close" data-image-modal-close aria-label="Fechar imagem">×</button>
-      <img class="image-modal__image" data-image-modal-image src="" alt="" />
-    </div>
+    <button class="icon-button back-to-top" type="button" data-back-to-top aria-label="Voltar ao topo" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+    </button>
 
-    <script src="js/data.js"></script>
-    <script src="js/theme.js"></script>
-    <script src="js/script.js"></script>
+    <div class="modal" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-caption" hidden>
+      <div class="modal__backdrop" data-modal-close></div>
+      <figure class="modal__figure" data-modal-figure>
+        <figcaption id="modal-caption" class="modal__caption" data-modal-caption></figcaption>
+      </figure>
+      <button class="icon-button modal__close" type="button" data-modal-close aria-label="Fechar">
+        <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+    </div>
   </body>
 </html>
