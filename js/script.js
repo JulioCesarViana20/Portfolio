@@ -593,6 +593,114 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* 3D: cena do hero (carregada depois do load) e tilt dos cards        */
+  /* ------------------------------------------------------------------ */
+
+  function isWeakDevice() {
+    const nav = window.navigator;
+    const connection = nav.connection || {};
+    const lowMemory = typeof nav.deviceMemory === "number" && nav.deviceMemory < 4;
+    const fewCores = typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency < 4;
+    const saveData = connection.saveData === true || /(^|-)2g$/.test(connection.effectiveType || "");
+    return lowMemory || fewCores || saveData;
+  }
+
+  function supportsWebGL() {
+    try {
+      const canvas = document.createElement("canvas");
+      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+      if (!gl) return false;
+      const lose = gl.getExtension("WEBGL_lose_context");
+      if (lose) lose.loseContext();
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function initHeroScene() {
+    const container = document.querySelector("[data-hero-scene]");
+    if (!container) return;
+
+    // Fallback estático: fica só o brilho do CSS atrás da foto.
+    const reason = reducedMotion.matches ? "reduced-motion" : isWeakDevice() ? "weak-device" : !supportsWebGL() ? "no-webgl" : "";
+    if (reason) {
+      container.dataset.fallback = reason;
+      return;
+    }
+
+    let scene = null;
+    const start = () => {
+      import(new URL("js/hero-3d.js", document.baseURI).href)
+        .then((module) => {
+          scene = module.startHeroScene(container);
+          container.dataset.scene = "running";
+        })
+        .catch((error) => {
+          container.dataset.fallback = "error";
+          console.warn("[portfolio] Cena 3D desativada:", error && error.message);
+        });
+    };
+
+    // Se o usuário ativar reduced-motion com a página aberta, a cena para.
+    reducedMotion.addEventListener("change", (event) => {
+      if (event.matches && scene) {
+        scene.stop();
+        scene = null;
+        container.dataset.fallback = "reduced-motion";
+      }
+    });
+
+    const whenIdle = (callback) =>
+      "requestIdleCallback" in window ? window.requestIdleCallback(callback, { timeout: 2500 }) : window.setTimeout(callback, 1200);
+
+    if (document.readyState === "complete") whenIdle(start);
+    else window.addEventListener("load", () => whenIdle(start), { once: true });
+  }
+
+  // Tilt 3D em CSS: o JS só escreve --tilt-x/--tilt-y; o CSS aplica o
+  // transform apenas com (hover: hover) e (pointer: fine).
+  function initTilt() {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!finePointer.matches || reducedMotion.matches) return;
+
+    document.querySelectorAll("[data-tilt]").forEach((card) => {
+      const maxDeg = card.classList.contains("project-card--featured") ? 2.5 : 6;
+      let rect = null;
+      let frame = 0;
+
+      const reset = () => {
+        window.cancelAnimationFrame(frame);
+        rect = null;
+        card.classList.remove("is-tilting");
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      };
+
+      card.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        rect = card.getBoundingClientRect();
+        card.classList.add("is-tilting");
+      });
+
+      card.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        if (!rect) rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        window.cancelAnimationFrame(frame);
+        frame = window.requestAnimationFrame(() => {
+          card.style.setProperty("--tilt-x", `${(-y * maxDeg * 2).toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${(x * maxDeg * 2).toFixed(2)}deg`);
+        });
+      });
+
+      card.addEventListener("pointerleave", reset);
+      window.addEventListener("scroll", () => { rect = null; }, { passive: true });
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Init protegido: uma seção com erro some, o resto continua.          */
   /* ------------------------------------------------------------------ */
 
@@ -638,6 +746,8 @@
     run("modal", initImageModal);
     run("scroll", initScroll);
     run("reveal", initReveal);
+    run("tilt", initTilt);
+    run("cena 3D", initHeroScene);
   }
 
   if (document.readyState === "loading") {
