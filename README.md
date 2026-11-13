@@ -15,9 +15,13 @@ css/style.css         estilos mobile-first, temas claro e escuro
 js/data.js            todo o conteúdo: perfil, skills, projetos, estudos, experiência...
 js/script.js          monta as seções a partir do data.js; menu, modal, scroll
 js/theme.js           botão de tema (o tema salvo é aplicado por um script inline no <head>)
-js/hero-3d.js         ponte da cena 3D: cria o canvas e conversa com o worker
-js/hero-3d-worker.js  cena 3D (Three.js) desenhada num OffscreenCanvas, fora da thread principal
-vendor/three/         three.js 0.186.1 minificado (ver vendor/three/README.md)
+js/fx-config.js       intensidade de TODOS os efeitos (partículas, velocidades, cores...)
+js/fx/main.js         entrada dos efeitos: preloader, Lenis, GSAP, cursor, cena
+js/fx/scene.js        ponte da cena WebGL: canvas fixo + medidas para o worker
+js/fx/scene-worker.js cena WebGL (Three.js) num OffscreenCanvas, fora da thread principal
+js/fx/css-anim.js     versão leve das animações (celular/aparelho fraco), sem GSAP
+js/fx/*.js            títulos em letras, cards, cursor/magnetismo, esfera de tecnologias
+vendor/three/         three.js 0.186.1 + passes de bloom (ver vendor/three/README.md)
 assets/fonts/         Inter (woff2, licença OFL)
 assets/images/        imagens em WebP, og-image.png, favicon
 .nojekyll             o Pages serve os arquivos como estão
@@ -79,24 +83,62 @@ npx serve .
 Abra `http://localhost:5500`. Abrir o `index.html` direto pelo arquivo (`file://`)
 não carrega a cena 3D, porque módulos ES exigem HTTP.
 
-## Cena 3D
+## Efeitos visuais
 
-- Uma rede de nós procedural atrás da foto (sem modelo externo). Ela reage ao mouse e ao
-  scroll e usa as cores do CSS (`--primary`, `--accent`), então acompanha o tema.
-- O `js/hero-3d.js` é importado com `import()` só depois do `load`, quando o navegador
-  fica ocioso. Ele transfere o canvas para um `OffscreenCanvas` e entrega o desenho a um
-  Web Worker (`js/hero-3d-worker.js`), que carrega o three.js de `vendor/three/`. A
-  biblioteca, o contexto WebGL e o render ficam fora da thread principal, e a cena não
-  pesa no Total Blocking Time.
-- O render pausa com o hero fora da tela ou a aba oculta, e o `devicePixelRatio` é
-  limitado a 2.
-- A versão estática é a mesma rede, em SVG no `index.html` (gerada com o mesmo algoritmo
-  e a mesma semente). Ela fica quando não há WebGL ou `OffscreenCanvas` (Safari < 17),
-  com `prefers-reduced-motion` (no Windows, "Efeitos de animação" desligado), em
-  aparelhos fracos (menos de 4 GB de memória, menos de 4 núcleos, Save-Data ou 2G) ou se
-  o contexto WebGL cair.
-- O tilt 3D dos cards é CSS puro (`--tilt-x`/`--tilt-y`) e só liga com mouse
-  (`(hover: hover) and (pointer: fine)`).
+Bibliotecas: Three.js (vendorizado em `vendor/three/`), GSAP + ScrollTrigger e Lenis
+(ES modules via jsDelivr, declarados no import map do `index.html`, versões fixas).
+Não há build.
+
+| Efeito | Onde |
+| --- | --- |
+| Cena WebGL em tela cheia atrás do site: partículas em profundidade, câmera que avança com o scroll e muda de "clima" por seção | `js/fx/scene-worker.js` |
+| Objeto do hero com shader próprio (ruído simplex, fresnel, iluminação), atrás do retrato, reagindo a mouse e scroll | `js/fx/scene-worker.js` |
+| Bloom leve (só desktop) | `vendor/three/addons/` |
+| Títulos entrando letra a letra em 3D | `js/fx/main.js` (GSAP) / `js/fx/css-anim.js` |
+| Experiência e linha do tempo surgindo do fundo em perspectiva | idem |
+| Cards de projeto com tilt, parallax de camadas e brilho | `js/fx/cards.js` + CSS |
+| Esfera 3D de tecnologias, arrastável | `js/fx/skills-sphere.js` |
+| Cursor personalizado e botões magnéticos (só mouse) | `js/fx/cursor.js` |
+| Preloader 3D (CSS), uma vez por sessão, no máximo 2 s | `index.html` + `js/fx/main.js` |
+| Scroll suave (Lenis, só com mouse) | `js/fx/main.js` |
+
+### Ajustar a intensidade
+
+Tudo fica em `js/fx-config.js`, com comentário em cada campo. Os mais usados:
+
+- `particles.count` (high/low), `particles.size`, `particles.twinkle`: densidade e brilho do fundo.
+- `climates`: o clima de cada seção (densidade, velocidade, cor, neblina, bloom).
+- `heroObject.distortion`, `noiseSpeed`, `sizeFactor`, `rimStrength`: forma e brilho do objeto.
+- `bloom.strength` / `bloom.threshold` (e `bloom.enabled: false` desliga).
+- `colors.dark` / `colors.light`: cores da cena em cada tema.
+- `titles`, `depth`, `cards`, `sphere`, `cursor`, `magnetic`, `scroll`, `preloader`.
+
+Para ver uma versão específica, use na URL: `?fx=high`, `?fx=low` ou `?fx=static`.
+
+### Versões automáticas e fallbacks
+
+- **high** (desktop com mouse): tudo, inclusive bloom, Lenis, cursor e magnetismo.
+- **low** (toque, tela < 768 px ou aparelho fraco: < 4 GB de memória, < 4 núcleos,
+  Save-Data ou 2G): menos partículas, objeto mais simples, sem pós-processamento,
+  `devicePixelRatio` até 1,5. As animações de entrada são feitas em CSS
+  (`js/fx/css-anim.js`) e o GSAP nem é baixado.
+- **Sem WebGL / sem `OffscreenCanvas`** (Safari < 17) ou se o contexto cair: fica a rede
+  estática em SVG no hero (CSS), e o resto dos efeitos continua.
+- **`prefers-reduced-motion`** (no Windows, "Efeitos de animação" desligado): nada se move
+  e não há preloader; a esfera fica parada, mas dá para arrastar.
+- A cena roda num Web Worker: a thread principal fica livre, o render pausa com a aba
+  oculta e o `devicePixelRatio` é limitado a 2.
+- Se o CDN do GSAP/Lenis cair, o site funciona normalmente, só sem scroll suave e sem as
+  animações de entrada no desktop.
+
+### Testar
+
+1. `npx serve .` (ou `python -m http.server 5500`) e abra o endereço.
+2. Desktop: role a página inteira (clima muda por seção), passe o mouse no objeto do hero,
+   nos cards e nos botões, arraste a esfera em Habilidades, troque o tema.
+3. Celular: DevTools > modo dispositivo (360 px) ou `?fx=low`.
+4. Sem efeitos: ative "Emular prefers-reduced-motion" no DevTools (Rendering) ou `?fx=static`.
+5. `document.documentElement.dataset.fxFps` mostra os quadros por segundo da cena.
 
 ## Acessibilidade e desempenho
 
@@ -111,5 +153,6 @@ O GitHub Pages publica a branch `main` direto, sem build. Não apague o `CNAME`.
 
 ## Licenças de terceiros
 
-- three.js: MIT (`vendor/three/LICENSE`)
+- three.js e passes de pós-processamento: MIT (`vendor/three/LICENSE`)
+- GSAP (licença padrão GreenSock, gratuita) e Lenis (MIT), servidos pelo jsDelivr
 - Inter: SIL Open Font License 1.1 (`assets/fonts/LICENSE-Inter.txt`)
