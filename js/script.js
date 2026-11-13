@@ -125,7 +125,7 @@
     if (photo && profile.photo && safeUrl(profile.photo.src)) {
       photo.src = profile.photo.src;
       if (profile.photo.srcset) photo.srcset = profile.photo.srcset;
-      photo.alt = `Ilustração de ${profile.name}`;
+      photo.alt = `Foto de ${profile.name}`;
     }
 
     const actions = document.querySelector("[data-hero-actions]");
@@ -206,15 +206,23 @@
     return actions.length ? h("div", { class: "project-card__actions" }, actions) : null;
   }
 
+  function projectMedia(project) {
+    const data = project.image;
+    const img = data ? image(data, { alt: data.alt || `Tela do projeto ${project.title}` }) : null;
+    if (!img) return null;
+    if (!data.caption) return h("div", { class: "project-card__media" }, img);
+    return h("figure", { class: "project-card__media" }, [img, h("figcaption", { class: "project-card__caption", text: data.caption })]);
+  }
+
   function projectCard(project, variant) {
-    const media = project.image ? image(project.image, { alt: `Tela do projeto ${project.title}` }) : null;
+    const media = projectMedia(project);
     const top = [
       project.status ? h("span", { class: "badge" }, [h("span", { class: "status-dot", "aria-hidden": "true" }), project.status]) : null,
       project.year ? h("span", { class: "project-card__year", text: project.year }) : null
     ].filter(Boolean);
 
     return h("article", { class: `project-card project-card--${variant} reveal`, "data-tilt": variant === "compact" ? null : "" }, [
-      media ? h("div", { class: "project-card__media" }, media) : null,
+      media,
       h("div", { class: "project-card__body" }, [
         top.length ? h("div", { class: "project-card__top" }, top) : null,
         h("h3", { class: "project-card__title", text: project.title }),

@@ -770,26 +770,28 @@ section[id] {
   opacity: 0;
 }
 
+/* Retrato recortado (fundo transparente, base já esfumada no próprio WebP):
+   sem moldura, a rede 3D aparece em volta. */
 .hero__photo {
-  overflow: hidden;
   aspect-ratio: 4 / 5;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-l);
-  background: #1c1a1f;
-  box-shadow: var(--shadow-lg);
 }
 
 .hero__photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
+/* Fica sob o retrato, por cima da parte já esfumada da camisa. */
 .hero__status {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  margin-top: var(--space-s);
+  width: fit-content;
+  max-width: 100%;
+  margin: calc(-1 * var(--space-2xl)) auto 0;
   padding: var(--space-s) var(--space-m);
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
@@ -826,14 +828,6 @@ section[id] {
   .hero__visual {
     justify-self: end;
     width: min(100%, 25rem);
-  }
-
-  .hero__status {
-    position: absolute;
-    left: -2.5rem;
-    bottom: 1.5rem;
-    max-width: 17rem;
-    margin: 0;
   }
 }
 
@@ -1074,6 +1068,18 @@ section[id] {
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-lg);
+}
+
+figure.project-card__media {
+  margin: 0;
+  gap: var(--space-s);
+  align-content: center;
+}
+
+.project-card__caption {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
 }
 
 .project-card--featured .project-card__title {

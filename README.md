@@ -53,12 +53,18 @@ Nome, cargo, resumo, disponibilidade e contatos também estão escritos no `inde
 (para quem navega sem JavaScript e para buscadores). Quando mudar esses campos no
 `data.js`, atualize o HTML, a `meta description`, o JSON-LD e a `og-image.png`.
 
-### Capturas do FixFlow
+### Imagens
 
-O card usa `assets/images/fixflow-placeholder.svg` até chegarem as capturas.
-Para trocar: salve a imagem em `assets/images/` (de preferência em WebP, com cerca de
-1200 px de largura) e atualize `image` do FixFlow no `data.js` com `src`, `width` e
-`height` reais.
+Os arquivos originais (fotos, capturas) ficam em `originais/`, que está no
+`.gitignore` e não vai para o site. Em `assets/images/` entram só as versões tratadas,
+em WebP:
+
+- `julio-cesar-480.webp` e `julio-cesar-800.webp`: retrato com o fundo removido e a base
+  esfumada no próprio canal alfa (sem moldura no CSS).
+- `fixflow-painel.webp`: recorte do painel da landing do FixFlow (dados fictícios).
+
+Para trocar uma imagem de projeto, atualize `image` no `data.js` com `src`, `width` e
+`height` reais; `alt` e `caption` são opcionais.
 
 ## Rodar localmente
 

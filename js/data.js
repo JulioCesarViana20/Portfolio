@@ -25,8 +25,8 @@ const profile = {
     { value: "3", label: "projetos com pagamento integrado (Mercado Pago)" }
   ],
   photo: {
-    src: "assets/images/profile-800.webp",
-    srcset: "assets/images/profile-480.webp 480w, assets/images/profile-800.webp 800w",
+    src: "assets/images/julio-cesar-800.webp",
+    srcset: "assets/images/julio-cesar-480.webp 480w, assets/images/julio-cesar-800.webp 800w",
     width: 800,
     height: 1000
   },
@@ -63,7 +63,7 @@ const skillGroups = [
  *   status      selo exibido no card (ex.: "Em produção"); vazio = sem selo
  *   year, role  linha de metadados; vazios são omitidos
  *   highlights  lista de pontos principais
- *   image       { src, width, height } ou null para card sem imagem
+ *   image       { src, width, height, alt?, caption? } ou null para card sem imagem
  *   github      vazio = o botão de GitHub some
  *   privateCode true = mostra "Código privado" no lugar do GitHub
  *   demo        link da demo; demoNote = aviso curto abaixo dos botões
@@ -86,8 +86,13 @@ const projects = [
       "Interface em português, inglês e espanhol"
     ],
     technologies: ["JavaScript", "Vite", "Node.js", "Mercado Pago", "Resend", "Groq", "API do Claude", "Render"],
-    // Placeholder até chegarem as capturas (assets/images/fixflow-*.png).
-    image: { src: "assets/images/fixflow-placeholder.svg", width: 1200, height: 750 },
+    image: {
+      src: "assets/images/fixflow-painel.webp",
+      width: 884,
+      height: 609,
+      alt: "Painel do FixFlow: faturamento, lucro líquido, vendas, contas a receber, gráfico dos últimos 30 dias e alertas de estoque e demandas",
+      caption: "Painel do FixFlow com dados fictícios."
+    },
     github: "",
     privateCode: true,
     demo: "https://fixflow.app.br",
