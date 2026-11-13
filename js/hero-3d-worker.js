@@ -129,10 +129,10 @@ function applyPalette() {
   if (!materials || !state.palette) return;
   const { primary, accent, dark } = state.palette;
   const blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
-  materials.nodes.color.copy(color(primary, "#4f46e5"));
-  materials.lines.color.copy(color(primary, "#4f46e5"));
-  materials.core.color.copy(color(accent, "#7c3aed"));
-  materials.ring.color.copy(color(accent, "#7c3aed"));
+  materials.nodes.color.copy(color(primary, "#8a6400"));
+  materials.lines.color.copy(color(primary, "#8a6400"));
+  materials.core.color.copy(color(accent, "#c99a1c"));
+  materials.ring.color.copy(color(accent, "#c99a1c"));
   base.lines = dark ? 0.38 : 0.26;
   base.core = dark ? 0.22 : 0.14;
   Object.values(materials).forEach((material) => {

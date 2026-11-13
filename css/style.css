@@ -17,33 +17,36 @@
    Tokens
    -------------------------------------------------------------------------- */
 
+/* Paleta "ouro imperial": amarelo imperial sobre tinta quente e marfim.
+   Claro: papel marfim, texto tinta, dourado escuro para texto/realces e
+   botão tinta com letra dourada. Escuro: preto quente, marfim e dourado vivo. */
 :root {
   color-scheme: light;
 
-  --bg: #f5f6fb;
-  --bg-tint: #e6e8fd;
-  --surface: #ffffff;
-  --surface-2: #eef0f8;
-  --surface-glass: rgb(255 255 255 / 0.74);
-  --text: #0f172a;
-  --muted: #535e72;
-  --primary: #4f46e5;
-  --primary-strong: #3730a3;
-  --accent: #7c3aed;
-  --btn-bg: #4f46e5;
-  --btn-bg-hover: #4338ca;
-  --on-btn: #ffffff;
-  --chip-bg: #ecebfc;
-  --chip-text: #3730a3;
+  --bg: #f8f5ee;
+  --bg-tint: #f3e2b3;
+  --surface: #fffdf8;
+  --surface-2: #f1ece1;
+  --surface-glass: rgb(255 253 248 / 0.76);
+  --text: #1b1813;
+  --muted: #5c5447;
+  --primary: #8a6400;
+  --primary-strong: #6b4d00;
+  --accent: #c99a1c;
+  --btn-bg: #1b1813;
+  --btn-bg-hover: #332d23;
+  --on-btn: #f2c14e;
+  --chip-bg: #f5e8c6;
+  --chip-text: #5e4500;
   --success: #15803d;
   --success-bg: #e3f5e9;
   --success-text: #14532d;
-  --border: rgb(15 23 42 / 0.1);
-  --border-strong: rgb(15 23 42 / 0.2);
-  --focus: #4f46e5;
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 14px -6px rgb(15 23 42 / 0.08);
-  --shadow-lg: 0 28px 60px -28px rgb(30 27 75 / 0.32);
-  --scene-opacity: 0.85;
+  --border: rgb(27 24 19 / 0.11);
+  --border-strong: rgb(27 24 19 / 0.22);
+  --focus: #8a6400;
+  --shadow-sm: 0 1px 2px rgb(27 24 19 / 0.05), 0 4px 14px -6px rgb(27 24 19 / 0.08);
+  --shadow-lg: 0 28px 60px -28px rgb(60 44 10 / 0.3);
+  --scene-opacity: 0.9;
 
   --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -78,29 +81,29 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #070a18;
-  --bg-tint: #161b44;
-  --surface: #0f1427;
-  --surface-2: #161c35;
-  --surface-glass: rgb(15 20 39 / 0.74);
-  --text: #f1f5f9;
-  --muted: #a3adc2;
-  --primary: #a78bfa;
-  --primary-strong: #c4b5fd;
-  --accent: #818cf8;
-  --btn-bg: #7c3aed;
-  --btn-bg-hover: #6d28d9;
-  --on-btn: #ffffff;
-  --chip-bg: #221f45;
-  --chip-text: #ddd6fe;
+  --bg: #0d0c0a;
+  --bg-tint: #2a2210;
+  --surface: #161411;
+  --surface-2: #1e1b16;
+  --surface-glass: rgb(22 20 17 / 0.76);
+  --text: #f4eee2;
+  --muted: #b3a994;
+  --primary: #f2c14e;
+  --primary-strong: #f7d77f;
+  --accent: #d99a2b;
+  --btn-bg: #f2c14e;
+  --btn-bg-hover: #f7d06a;
+  --on-btn: #15120c;
+  --chip-bg: #2a2416;
+  --chip-text: #f6dc95;
   --success: #4ade80;
   --success-bg: #11281d;
   --success-text: #a7f3c4;
-  --border: rgb(148 163 184 / 0.16);
-  --border-strong: rgb(148 163 184 / 0.3);
-  --focus: #c4b5fd;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-lg: 0 30px 70px -30px rgb(0 0 0 / 0.75);
+  --border: rgb(244 238 226 / 0.1);
+  --border-strong: rgb(244 238 226 / 0.22);
+  --focus: #f2c14e;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 30px 70px -30px rgb(0 0 0 / 0.8);
   --scene-opacity: 1;
 }
 
@@ -108,29 +111,29 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --bg: #070a18;
-    --bg-tint: #161b44;
-    --surface: #0f1427;
-    --surface-2: #161c35;
-    --surface-glass: rgb(15 20 39 / 0.74);
-    --text: #f1f5f9;
-    --muted: #a3adc2;
-    --primary: #a78bfa;
-    --primary-strong: #c4b5fd;
-    --accent: #818cf8;
-    --btn-bg: #7c3aed;
-    --btn-bg-hover: #6d28d9;
-    --on-btn: #ffffff;
-    --chip-bg: #221f45;
-    --chip-text: #ddd6fe;
+    --bg: #0d0c0a;
+    --bg-tint: #2a2210;
+    --surface: #161411;
+    --surface-2: #1e1b16;
+    --surface-glass: rgb(22 20 17 / 0.76);
+    --text: #f4eee2;
+    --muted: #b3a994;
+    --primary: #f2c14e;
+    --primary-strong: #f7d77f;
+    --accent: #d99a2b;
+    --btn-bg: #f2c14e;
+    --btn-bg-hover: #f7d06a;
+    --on-btn: #15120c;
+    --chip-bg: #2a2416;
+    --chip-text: #f6dc95;
     --success: #4ade80;
     --success-bg: #11281d;
     --success-text: #a7f3c4;
-    --border: rgb(148 163 184 / 0.16);
-    --border-strong: rgb(148 163 184 / 0.3);
-    --focus: #c4b5fd;
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-lg: 0 30px 70px -30px rgb(0 0 0 / 0.75);
+    --border: rgb(244 238 226 / 0.1);
+    --border-strong: rgb(244 238 226 / 0.22);
+    --focus: #f2c14e;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 30px 70px -30px rgb(0 0 0 / 0.8);
     --scene-opacity: 1;
   }
 }

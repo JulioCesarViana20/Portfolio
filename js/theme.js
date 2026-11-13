@@ -7,7 +7,7 @@
   "use strict";
 
   const STORAGE_KEY = "portfolio-theme";
-  const THEME_COLORS = { light: "#f5f6fb", dark: "#070a18" };
+  const THEME_COLORS = { light: "#f8f5ee", dark: "#0d0c0a" };
   const root = document.documentElement;
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
