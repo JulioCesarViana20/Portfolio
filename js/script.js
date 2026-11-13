@@ -567,7 +567,8 @@
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate, { passive: true });
-    update();
+    // Primeiro cálculo no próximo frame: não força layout durante o init.
+    requestUpdate();
   }
 
   /* Entrada suave dos cards */
@@ -605,25 +606,30 @@
     return lowMemory || fewCores || saveData;
   }
 
-  function supportsWebGL() {
-    try {
-      const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-      if (!gl) return false;
-      const lose = gl.getExtension("WEBGL_lose_context");
-      if (lose) lose.loseContext();
-      return true;
-    } catch (error) {
-      return false;
-    }
+  // Sem criar contexto aqui: um getContext("webgl") "frio" custa dezenas de ms
+  // na thread principal. O contexto de verdade nasce no worker; se falhar, o
+  // worker avisa e a página fica com a versão estática.
+  function canRunScene() {
+    return (
+      "WebGLRenderingContext" in window &&
+      typeof Worker !== "undefined" &&
+      typeof HTMLCanvasElement !== "undefined" &&
+      "transferControlToOffscreen" in HTMLCanvasElement.prototype
+    );
   }
 
   function initHeroScene() {
     const container = document.querySelector("[data-hero-scene]");
     if (!container) return;
 
-    // Fallback estático: fica só o brilho do CSS atrás da foto.
-    const reason = reducedMotion.matches ? "reduced-motion" : isWeakDevice() ? "weak-device" : !supportsWebGL() ? "no-webgl" : "";
+    // Fallback estático: fica a rede em SVG desenhada no HTML.
+    const reason = reducedMotion.matches
+      ? "reduced-motion"
+      : isWeakDevice()
+        ? "weak-device"
+        : !canRunScene()
+          ? "no-webgl-or-offscreen"
+          : "";
     if (reason) {
       container.dataset.fallback = reason;
       return;
@@ -632,13 +638,14 @@
     let scene = null;
     const start = () => {
       import(new URL("js/hero-3d.js", document.baseURI).href)
-        .then((module) => {
-          scene = module.startHeroScene(container);
+        .then((module) => module.startHeroScene(container))
+        .then((instance) => {
+          scene = instance;
           container.dataset.scene = "running";
         })
         .catch((error) => {
-          container.dataset.fallback = "error";
-          console.warn("[portfolio] Cena 3D desativada:", error && error.message);
+          if (!container.dataset.fallback) container.dataset.fallback = "error";
+          console.warn("[portfolio] Cena 3D desativada; usando a versão estática.", error && error.message);
         });
     };
 

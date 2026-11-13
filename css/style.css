@@ -164,8 +164,10 @@ body {
   font-size: var(--step-0);
   line-height: 1.65;
   color: var(--text);
+  /* O tom só no topo: um gradiente do tamanho da página inteira custa caro
+     para rasterizar em aparelhos sem GPU. */
   background:
-    radial-gradient(60rem 36rem at 85% -12rem, var(--bg-tint), transparent 70%) no-repeat,
+    radial-gradient(60rem 36rem at 85% -12rem, var(--bg-tint), transparent 70%) top center / 100% 40rem no-repeat,
     var(--bg);
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
@@ -642,11 +644,11 @@ section[id] {
 .hero {
   position: relative;
   isolation: isolate;
-  overflow-x: clip;
+  overflow: clip;
   padding-block: var(--space-2xl) var(--space-l);
 }
 
-/* Camada da cena 3D. Sem WebGL, fica só o brilho estático da foto. */
+/* Camada da cena 3D. Sem ela, fica a rede estática em SVG (.hero__network). */
 .hero__scene {
   position: absolute;
   inset: 0;
@@ -717,13 +719,52 @@ section[id] {
   width: min(100%, 22rem);
 }
 
-.hero__visual::before {
-  content: "";
+.hero__figure {
+  position: relative;
+}
+
+/* Rede estática: mesmo desenho da cena 3D, gerado pelo mesmo algoritmo.
+   Some quando o canvas fica pronto. */
+.hero__network {
   position: absolute;
-  inset: -15%;
+  top: 50%;
+  left: 50%;
   z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 22%, transparent), transparent);
+  width: 242%;
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  transition: opacity 1s ease;
+}
+
+.hero__network path {
+  vector-effect: non-scaling-stroke;
+}
+
+.hero__network-lines {
+  stroke: var(--primary);
+  stroke-width: 1px;
+  opacity: 0.28;
+}
+
+.hero__network-dots {
+  stroke: var(--primary);
+  stroke-width: 4px;
+  opacity: 0.75;
+}
+
+.hero__network-ring {
+  stroke: var(--accent);
+  stroke-width: 2.5px;
+  opacity: 0.45;
+}
+
+.hero__scene.is-ready + .hero__inner .hero__network {
+  opacity: 0;
 }
 
 .hero__photo {
