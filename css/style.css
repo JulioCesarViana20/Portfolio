@@ -651,26 +651,6 @@ section[id] {
   padding-block: var(--space-2xl) var(--space-l);
 }
 
-/* Camada da cena 3D. Sem ela, fica a rede estática em SVG (.hero__network). */
-.hero__scene {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.hero__scene canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 1s ease;
-}
-
-.hero__scene.is-ready canvas {
-  opacity: var(--scene-opacity);
-}
-
 .hero__inner {
   display: grid;
   gap: var(--space-2xl);
@@ -766,7 +746,7 @@ section[id] {
   opacity: 0.45;
 }
 
-.hero__scene.is-ready + .hero__inner .hero__network {
+:root[data-fx="webgl"] .hero__network {
   opacity: 0;
 }
 
@@ -884,10 +864,30 @@ section[id] {
   }
 }
 
+.skills-layout {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.skills-sphere-host:empty {
+  display: none;
+}
+
 .skill-groups {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: var(--space-m);
+}
+
+@media (min-width: 64rem) {
+  .skills-layout:has(.skills-sphere) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .skills-layout:has(.skills-sphere) .skill-groups {
+    grid-template-columns: 1fr;
+  }
 }
 
 .skill-group {
@@ -1198,6 +1198,45 @@ figure.project-card__media {
     transition: opacity 0.6s ease, translate 0.6s ease, transform 0.1s linear, box-shadow 0.3s ease,
       border-color 0.3s ease;
     will-change: transform;
+  }
+
+  /* Parallax: a imagem anda contra o mouse, o texto anda a favor. */
+  [data-tilt] .project-card__media img,
+  [data-tilt] .project-card__body {
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  [data-tilt].is-tilting .project-card__media img {
+    transform: translate3d(calc(var(--px, 0) * -1 * var(--parallax, 12px)), calc(var(--py, 0) * -1 * var(--parallax, 12px)), 0)
+      scale(1.06);
+    transition-duration: 0.12s;
+  }
+
+  [data-tilt].is-tilting .project-card__body {
+    transform: translate3d(calc(var(--px, 0) * 0.35 * var(--parallax, 12px)), calc(var(--py, 0) * 0.35 * var(--parallax, 12px)), 0);
+    transition-duration: 0.12s;
+  }
+
+  /* Brilho que segue o ponteiro (só durante o hover). */
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      color-mix(in srgb, var(--primary-strong) 70%, #ffffff),
+      transparent 42%
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  [data-tilt].is-tilting::after {
+    opacity: var(--glare-opacity, 0.2);
   }
 }
 
@@ -1602,5 +1641,276 @@ figure.project-card__media {
   .js .reveal {
     opacity: 1;
     translate: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Efeitos (js/fx). Intensidades em js/fx-config.js.
+   -------------------------------------------------------------------------- */
+
+/* Cena WebGL fixa atrás do site todo (opaca, com a cor de fundo do tema). */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.fx-canvas.is-ready {
+  opacity: 1;
+}
+
+/* Lenis (scroll suave) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Preloader 3D: só com JS, uma vez por sessão, no máximo 2 s. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 1.75rem;
+  background: var(--bg);
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+
+.preloader-on .preloader {
+  display: grid;
+}
+
+.is-loaded .preloader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader__scene {
+  width: 64px;
+  height: 64px;
+  perspective: 400px;
+}
+
+.preloader__cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: preloader-spin 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.preloader__cube span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.preloader__cube span:nth-child(1) { transform: translateZ(32px); }
+.preloader__cube span:nth-child(2) { transform: rotateY(180deg) translateZ(32px); }
+.preloader__cube span:nth-child(3) { transform: rotateY(90deg) translateZ(32px); }
+.preloader__cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(32px); }
+.preloader__cube span:nth-child(5) { transform: rotateX(90deg) translateZ(32px); }
+.preloader__cube span:nth-child(6) { transform: rotateX(-90deg) translateZ(32px); }
+
+.preloader__label {
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+@keyframes preloader-spin {
+  0% { transform: rotateX(-25deg) rotateY(0deg); }
+  50% { transform: rotateX(25deg) rotateY(180deg); }
+  100% { transform: rotateX(-25deg) rotateY(360deg); }
+}
+
+/* Títulos divididos em letras (js/fx/split.js) */
+.split__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split__char {
+  display: inline-block;
+  backface-visibility: hidden;
+}
+
+/* Cursor personalizado */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% -50%;
+  transition: opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 75%, transparent);
+}
+
+.cursor-ring.is-hover {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  border-color: var(--primary);
+}
+
+.cursor-dot.is-visible,
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* Botões magnéticos: o GSAP move pelo transform; tira o transform da transição. */
+html.has-magnetic .btn,
+html.has-magnetic .brand,
+html.has-magnetic .icon-button {
+  transition-property: background-color, border-color, color;
+}
+
+html.has-magnetic .btn:hover {
+  transform: none;
+}
+
+/* Esfera de tecnologias (CSS 3D) */
+.skills-sphere {
+  position: relative;
+  isolation: isolate; /* o z-index dos itens não sai da esfera (nem passa do header) */
+  width: min(100%, 30rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.skills-sphere::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border: 1px dashed var(--border-strong);
+  border-radius: 50%;
+}
+
+.skills-sphere.is-dragging {
+  cursor: grabbing;
+}
+
+.skills-sphere__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  translate: -50% -50%;
+  will-change: transform, opacity;
+}
+
+.skills-sphere__item--daily {
+  background: var(--btn-bg);
+  color: var(--on-btn);
+}
+
+.skills-sphere__item--used {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.skills-sphere__item--learning {
+  border: 1px dashed var(--primary);
+  background: var(--surface);
+  color: var(--primary-strong);
+}
+
+/* Versão leve (sem GSAP): mesmas entradas, em CSS. Valores vêm do fx-config. */
+.fx-css .section-title .split__char,
+.fx-css .hero__name .split__char {
+  opacity: 0;
+  transform: perspective(600px) rotateX(var(--fx-title-rotate, -100deg)) translateY(45%);
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--fx-title-duration, 0.9s) cubic-bezier(0.16, 1, 0.3, 1),
+    opacity var(--fx-title-duration, 0.9s) ease;
+  transition-delay: calc(var(--i, 0) * var(--fx-title-stagger, 0.03s));
+}
+
+.fx-css .is-in .split__char {
+  opacity: 1;
+  transform: none;
+}
+
+.fx-css .depth-item {
+  opacity: 0;
+  transform: perspective(1100px) translateZ(var(--fx-depth-z, -360px)) rotateX(var(--fx-depth-rotate, 32deg));
+  transform-origin: 50% 0%;
+  transition:
+    transform var(--fx-depth-duration, 1.1s) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--fx-depth-duration, 1.1s) ease;
+}
+
+.fx-css .depth-item.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.fx-css .intro-item {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity var(--fx-intro-duration, 1s) ease,
+    translate var(--fx-intro-duration, 1s) cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.15s + var(--i, 0) * 0.06s);
+}
+
+.fx-css .intro-item.is-in {
+  opacity: 1;
+  translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none !important;
   }
 }

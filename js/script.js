@@ -370,6 +370,8 @@
       if (child.tagName === "SCRIPT" || child.classList.contains("sprite")) return;
       child.inert = Boolean(top) && child !== top.element;
     });
+    // Avisa os efeitos (scroll suave do Lenis) para travarem junto.
+    document.dispatchEvent(new CustomEvent("fx:scrolllock", { detail: { locked: layers.length > 0 } }));
   }
 
   function openLayer(layer) {
@@ -528,7 +530,8 @@
     if (backToTop) {
       backToTop.hidden = false;
       backToTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+        if (window.fx && typeof window.fx.scrollTo === "function") window.fx.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
         const brand = document.querySelector(".brand");
         if (brand) brand.focus({ preventScroll: true });
       });
@@ -602,120 +605,6 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* 3D: cena do hero (carregada depois do load) e tilt dos cards        */
-  /* ------------------------------------------------------------------ */
-
-  function isWeakDevice() {
-    const nav = window.navigator;
-    const connection = nav.connection || {};
-    const lowMemory = typeof nav.deviceMemory === "number" && nav.deviceMemory < 4;
-    const fewCores = typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency < 4;
-    const saveData = connection.saveData === true || /(^|-)2g$/.test(connection.effectiveType || "");
-    return lowMemory || fewCores || saveData;
-  }
-
-  // Sem criar contexto aqui: um getContext("webgl") "frio" custa dezenas de ms
-  // na thread principal. O contexto de verdade nasce no worker; se falhar, o
-  // worker avisa e a página fica com a versão estática.
-  function canRunScene() {
-    return (
-      "WebGLRenderingContext" in window &&
-      typeof Worker !== "undefined" &&
-      typeof HTMLCanvasElement !== "undefined" &&
-      "transferControlToOffscreen" in HTMLCanvasElement.prototype
-    );
-  }
-
-  function initHeroScene() {
-    const container = document.querySelector("[data-hero-scene]");
-    if (!container) return;
-
-    // Fallback estático: fica a rede em SVG desenhada no HTML.
-    const reason = reducedMotion.matches
-      ? "reduced-motion"
-      : isWeakDevice()
-        ? "weak-device"
-        : !canRunScene()
-          ? "no-webgl-or-offscreen"
-          : "";
-    if (reason) {
-      container.dataset.fallback = reason;
-      return;
-    }
-
-    let scene = null;
-    const start = () => {
-      import(new URL("js/hero-3d.js", document.baseURI).href)
-        .then((module) => module.startHeroScene(container))
-        .then((instance) => {
-          scene = instance;
-          container.dataset.scene = "running";
-        })
-        .catch((error) => {
-          if (!container.dataset.fallback) container.dataset.fallback = "error";
-          console.warn("[portfolio] Cena 3D desativada; usando a versão estática.", error && error.message);
-        });
-    };
-
-    // Se o usuário ativar reduced-motion com a página aberta, a cena para.
-    reducedMotion.addEventListener("change", (event) => {
-      if (event.matches && scene) {
-        scene.stop();
-        scene = null;
-        container.dataset.fallback = "reduced-motion";
-      }
-    });
-
-    const whenIdle = (callback) =>
-      "requestIdleCallback" in window ? window.requestIdleCallback(callback, { timeout: 2500 }) : window.setTimeout(callback, 1200);
-
-    if (document.readyState === "complete") whenIdle(start);
-    else window.addEventListener("load", () => whenIdle(start), { once: true });
-  }
-
-  // Tilt 3D em CSS: o JS só escreve --tilt-x/--tilt-y; o CSS aplica o
-  // transform apenas com (hover: hover) e (pointer: fine).
-  function initTilt() {
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    if (!finePointer.matches || reducedMotion.matches) return;
-
-    document.querySelectorAll("[data-tilt]").forEach((card) => {
-      const maxDeg = card.classList.contains("project-card--featured") ? 2.5 : 6;
-      let rect = null;
-      let frame = 0;
-
-      const reset = () => {
-        window.cancelAnimationFrame(frame);
-        rect = null;
-        card.classList.remove("is-tilting");
-        card.style.setProperty("--tilt-x", "0deg");
-        card.style.setProperty("--tilt-y", "0deg");
-      };
-
-      card.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "mouse") return;
-        rect = card.getBoundingClientRect();
-        card.classList.add("is-tilting");
-      });
-
-      card.addEventListener("pointermove", (event) => {
-        if (event.pointerType !== "mouse") return;
-        if (!rect) rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        window.cancelAnimationFrame(frame);
-        frame = window.requestAnimationFrame(() => {
-          card.style.setProperty("--tilt-x", `${(-y * maxDeg * 2).toFixed(2)}deg`);
-          card.style.setProperty("--tilt-y", `${(x * maxDeg * 2).toFixed(2)}deg`);
-        });
-      });
-
-      card.addEventListener("pointerleave", reset);
-      window.addEventListener("scroll", () => { rect = null; }, { passive: true });
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
   /* Init protegido: uma seção com erro some, o resto continua.          */
   /* ------------------------------------------------------------------ */
 
@@ -761,8 +650,6 @@
     run("modal", initImageModal);
     run("scroll", initScroll);
     run("reveal", initReveal);
-    run("tilt", initTilt);
-    run("cena 3D", initHeroScene);
   }
 
   if (document.readyState === "loading") {
