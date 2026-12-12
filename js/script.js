@@ -440,24 +440,18 @@
     const navList = document.querySelector("[data-nav-list]");
     if (!toggle || !drawer || !drawerList || !navList) return;
 
-    // O drawer reaproveita os links do header (uma fonte só).
+    // O painel reaproveita os links do header (uma fonte só), sem o botão "Mais".
     drawerList.replaceChildren(
       ...Array.from(navList.children)
-        .filter((item) => !item.hidden)
+        .filter((item) => !item.hidden && !item.contains(toggle))
         .map((item) => item.cloneNode(true))
     );
 
     const layer = {
       element: drawer,
       trigger: toggle,
-      onOpen: () => {
-        toggle.setAttribute("aria-expanded", "true");
-        toggle.setAttribute("aria-label", "Fechar menu");
-      },
-      onClose: () => {
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Abrir menu");
-      }
+      onOpen: () => toggle.setAttribute("aria-expanded", "true"),
+      onClose: () => toggle.setAttribute("aria-expanded", "false")
     };
 
     toggle.addEventListener("click", () => {
@@ -473,8 +467,8 @@
       if (event.target.closest("a")) closeLayer(layer, { restoreFocus: false });
     });
 
-    // Se a tela crescer até o menu do header aparecer, fecha o drawer.
-    const desktop = window.matchMedia("(min-width: 68.75rem)");
+    // Se a tela crescer até o menu completo aparecer, fecha o painel.
+    const desktop = window.matchMedia("(min-width: 64rem)");
     desktop.addEventListener("change", (event) => {
       if (event.matches) closeLayer(layer, { restoreFocus: false });
     });
@@ -516,6 +510,51 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Pílula: destaque que desliza até o item da seção atual             */
+  /* ------------------------------------------------------------------ */
+
+  // Devolve a função que leva o destaque até a seção `id`. No celular, seções
+  // que não têm ícone próprio na pílula marcam o botão "Mais".
+  function initNavIndicator() {
+    const nav = document.querySelector(".site-nav");
+    const indicator = nav && nav.querySelector("[data-nav-indicator]");
+    if (!indicator) return () => {};
+    const more = nav.querySelector("[data-menu-toggle]");
+    const isShown = (node) => Boolean(node) && node.getClientRects().length > 0;
+    let activeId = "";
+
+    function place() {
+      const anchor = activeId ? nav.querySelector(`a[href="#${activeId}"]`) : null;
+      const target = isShown(anchor) ? anchor : anchor && isShown(more) ? more : null;
+
+      if (more) {
+        const onMore = target === more;
+        more.classList.toggle("is-active", onMore);
+        more.setAttribute("aria-label", onMore ? `Mais seções (atual: ${anchor.getAttribute("aria-label")})` : "Mais seções");
+      }
+      nav.classList.toggle("has-indicator", Boolean(target));
+      if (!target) return;
+      indicator.style.width = `${target.offsetWidth}px`;
+      indicator.style.height = `${target.offsetHeight}px`;
+      indicator.style.transform = `translate(${target.offsetLeft}px, ${target.offsetTop}px)`;
+    }
+
+    // Mudou o tamanho (rotação, breakpoint, fonte carregada): reposiciona sem deslizar.
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        nav.classList.remove("is-animated");
+        place();
+        window.requestAnimationFrame(() => window.requestAnimationFrame(() => nav.classList.add("is-animated")));
+      }).observe(nav);
+    }
+
+    return (id) => {
+      activeId = id;
+      place();
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Scroll: progresso, voltar ao topo, navegação ativa (1 rAF por frame) */
   /* ------------------------------------------------------------------ */
 
@@ -524,8 +563,10 @@
     const backToTop = document.querySelector("[data-back-to-top]");
     const navLinks = Array.from(document.querySelectorAll(".site-nav a, .drawer a"));
     const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const moveIndicator = initNavIndicator();
     let ticking = false;
     let activeId = "";
+    let picked = window.location.hash.slice(1); // seção escolhida num link
 
     if (backToTop) {
       backToTop.hidden = false;
@@ -544,6 +585,7 @@
         if (anchor.getAttribute("href") === `#${id}`) anchor.setAttribute("aria-current", "true");
         else anchor.removeAttribute("aria-current");
       });
+      moveIndicator(id);
     }
 
     function update() {
@@ -562,9 +604,14 @@
       sections.forEach((section) => {
         if (section.offsetParent !== null && section.getBoundingClientRect().top <= line) current = section.id;
       });
+      // No fim da página, as últimas seções não chegam ao topo: vale a que foi
+      // escolhida no menu, se estiver na tela; senão, a última.
       if (max > 0 && scrollTop >= max - 2) {
         const visible = sections.filter((section) => section.offsetParent !== null);
-        if (visible.length) current = visible[visible.length - 1].id;
+        const chosen = visible.find((section) => section.id === picked);
+        const top = chosen ? chosen.getBoundingClientRect().top : -1;
+        if (top >= 0 && top < viewport) current = picked;
+        else if (visible.length) current = visible[visible.length - 1].id;
       }
       setActive(current);
     }
@@ -575,6 +622,17 @@
         window.requestAnimationFrame(update);
       }
     }
+
+    document.addEventListener("click", (event) => {
+      const anchor = event.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      picked = anchor.getAttribute("href").slice(1);
+      requestUpdate();
+    });
+    // Rolou por conta própria: a escolha anterior deixa de valer.
+    ["wheel", "touchstart"].forEach((type) => {
+      window.addEventListener(type, () => (picked = ""), { passive: true });
+    });
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate, { passive: true });

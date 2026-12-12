@@ -143,6 +143,9 @@ Para ver uma versão específica, use na URL: `?fx=high`, `?fx=low` ou `?fx=stat
 ## Acessibilidade e desempenho
 
 - Link "Pular para o conteúdo", `:focus-visible`, contraste AA nos dois temas.
+- Menu em pílula flutuante: embaixo no celular (ícones, com "Mais" para as demais
+  seções), no topo a partir de 1024 px. O destaque desliza até a seção visível, e a
+  área segura do iPhone é respeitada.
 - Menu e modal com focus trap, `inert` no resto da página, Escape e retorno de foco.
 - Alvos de toque de 44 px ou mais; sem scroll horizontal de 360 a 1536 px.
 - Imagens WebP com `width`/`height` e `loading="lazy"` fora do hero; fonte com preload.

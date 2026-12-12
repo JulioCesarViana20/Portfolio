@@ -65,7 +65,7 @@ export function initMagnetic(config, gsap) {
   const cfg = config.magnetic;
   if (!cfg.enabled || !gsap) return;
   document.documentElement.classList.add("has-magnetic");
-  const targets = document.querySelectorAll(".btn, .brand, .social-links .icon-button, .theme-toggle, .menu-toggle");
+  const targets = document.querySelectorAll(".btn, .brand, .social-links .icon-button, .theme-toggle");
   targets.forEach((el) => {
     const toX = gsap.quickTo(el, "x", { duration: cfg.duration, ease: "power3.out" });
     const toY = gsap.quickTo(el, "y", { duration: cfg.duration, ease: "power3.out" });
