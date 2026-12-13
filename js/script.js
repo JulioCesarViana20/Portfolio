@@ -272,10 +272,16 @@
   }
 
   function renderExperience() {
-    const container = document.querySelector("[data-experience]");
+    renderExperienceList("[data-experience]", experiences);
+    renderExperienceList("[data-education]", typeof education !== "undefined" ? education : [], ".education");
+  }
+
+  function renderExperienceList(selector, entries, wrapperSelector) {
+    const container = document.querySelector(selector);
     if (!container) return;
+    const items = list(entries);
     container.replaceChildren(
-      ...list(experiences).map((item) =>
+      ...items.map((item) =>
         h("li", { class: "experience-item reveal" }, [
           h("div", { class: "experience-item__head" }, [
             h("h3", { class: "experience-item__role", text: item.role }),
@@ -288,6 +294,10 @@
         ])
       )
     );
+    if (wrapperSelector) {
+      const wrapper = container.closest(wrapperSelector);
+      if (wrapper) wrapper.hidden = items.length === 0;
+    }
   }
 
   function renderCertificates() {

@@ -211,12 +211,15 @@ const experiences = [
     period: "2026 — atual",
     link: "https://fixflow.app.br",
     details: []
-  },
+  }
+];
+
+// Formação: mesmo formato de Experiência (role = curso, company = instituição).
+const education = [
   {
-    role: "Front-End Developer",
-    company: "ctrlPlay",
-    period: "2021 — 2023",
-    details: []
+    role: "Curso de criação de jogos e programação básica",
+    company: "Ctrl+Play",
+    period: "2023 — 2024"
   }
 ];
 
@@ -244,11 +247,6 @@ const timeline = [
     year: "2026",
     title: "Lançamento do FixFlow",
     description: "SaaS de gestão para pequenas empresas, em produção."
-  },
-  {
-    year: "2021",
-    title: "Front-End Developer na ctrlPlay",
-    description: ""
   }
 ];
 
