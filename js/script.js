@@ -273,7 +273,7 @@
 
   function renderExperience() {
     renderExperienceList("[data-experience]", experiences);
-    renderExperienceList("[data-education]", typeof education !== "undefined" ? education : [], ".education");
+    renderExperienceList("[data-education]", typeof education !== "undefined" ? education : [], "#education");
   }
 
   function renderExperienceList(selector, entries, wrapperSelector) {
