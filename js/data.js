@@ -17,7 +17,7 @@ const profile = {
   },
   about: [
     "Desenvolvedor em constante evolução, direcionando minha carreira para Back-end e Cibersegurança. Meu objetivo é me especializar na construção da lógica por trás das aplicações, desenvolvendo APIs, gerenciando bancos de dados, projetando arquiteturas escaláveis e aplicando boas práticas de segurança. Embora possua sólidos conhecimentos em HTML, CSS e JavaScript para desenvolvimento de interfaces, meu maior interesse está na engenharia de software e na proteção de sistemas, buscando criar soluções confiáveis, eficientes e seguras.",
-    "Hoje meu principal projeto é o FixFlow, um SaaS de gestão para pequenas empresas que criei sozinho e mantenho em produção. Cuido do produto, do banco de dados e do deploy; o código é desenvolvido com o Claude Code."
+    "Hoje meu principal projeto é o FixFlow, um SaaS de gestão para pequenas empresas que criei sozinho e mantenho em produção. Cuido do produto, do banco de dados e do deploy."
   ],
   // Indicadores do "Sobre". Só números confirmados.
   stats: [
@@ -45,7 +45,7 @@ const profile = {
 const skillGroups = [
   {
     title: "Uso no dia a dia",
-    items: ["JavaScript", "Node.js", "HTML", "CSS", "Git/GitHub", "Claude Code"]
+    items: ["JavaScript", "Node.js", "HTML", "CSS", "Git/GitHub"]
   },
   {
     title: "Já usei",
@@ -74,7 +74,7 @@ const projects = [
     featured: true,
     status: "Em produção",
     year: "2026",
-    role: "Criador: produto, banco de dados e deploy. Código desenvolvido com Claude Code.",
+    role: "Criador: produto, banco de dados e deploy",
     description:
       "Plataforma de gestão para pequenas empresas, com um módulo de finanças pessoais.",
     highlights: [
@@ -123,7 +123,7 @@ const projects = [
     featured: false,
     status: "No ar",
     year: "2026",
-    role: "Criador. Código desenvolvido com Claude Code.",
+    role: "Criador",
     description:
       "Loja de camisetas com conta de cliente, carrinho, pagamento e um painel para o dono cuidar de produtos e pedidos.",
     highlights: [
@@ -150,7 +150,7 @@ const projects = [
     featured: false,
     status: "Em desenvolvimento",
     year: "2026",
-    role: "Criador. Código desenvolvido com Claude Code.",
+    role: "Criador",
     description:
       "Novo site para uma escola de inglês de Goiânia, com portais para alunos, responsáveis e equipe.",
     highlights: [
