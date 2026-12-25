@@ -63,8 +63,10 @@ Os arquivos originais (fotos, capturas) ficam em `originais/`, que está no
 `.gitignore` e não vai para o site. Em `assets/images/` entram só as versões tratadas,
 em WebP:
 
-- `julio-cesar-480.webp` e `julio-cesar-800.webp`: retrato com o fundo removido e a base
-  esfumada no próprio canal alfa (sem moldura no CSS).
+- `julio-cesar-retrato-480.webp` e `julio-cesar-retrato-800.webp`: retrato com o fundo
+  removido. A moldura e o fundo dourado vêm do CSS (`.hero__photo`) e mudam com o tema.
+- `favicon.svg`: emblema do husky em facetas, desenho original. É o ícone da aba e a marca
+  do menu; `apple-touch-icon.png` e `og-image.png` usam a mesma arte.
 - `fixflow-painel.webp`: recorte do painel da landing do FixFlow (dados fictícios).
 
 Para trocar uma imagem de projeto, atualize `image` no `data.js` com `src`, `width` e
