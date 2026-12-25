@@ -239,7 +239,7 @@ async function init() {
   // Cena WebGL: depois do load, quando o navegador fica ocioso.
   if (!canRunScene() || forcedTier() === "static") return;
   const start = () =>
-    import("./scene.js")
+    import("./scene.js?v=2")
       .then(({ startScene }) => startScene({ config, tier }))
       .catch((error) => {
         root.dataset.fx = "static";
