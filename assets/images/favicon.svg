@@ -1,41 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Husky em facetas: desenho original feito para este portfolio. -->
-  <clipPath id="t"><rect width="64" height="64" rx="16"/></clipPath>
-  <g clip-path="url(#t)">
-    <path fill="#f2c14e" d="M0 0h64v64H0z"/><path fill="#f7d77f" d="M0 0h40L0 46z"/><path fill="#dd9f2f" d="M64 22v42H26z"/>
-    <g transform="translate(3.6 3.2) scale(.89)">
-    <path fill="#f3e8d0" stroke="#f3e8d0" stroke-width=".3" stroke-linejoin="round" d="M13,30L27,20L32,17.5L32,48L24,51.5L16,41.5Z"/>
-    <path fill="#dccba6" stroke="#dccba6" stroke-width=".3" stroke-linejoin="round" d="M51,30L37,20L32,17.5L32,48L40,51.5L48,41.5Z"/>
-    <path fill="#332a1b" stroke="#332a1b" stroke-width=".3" stroke-linejoin="round" d="M11.5,5L27,20L13,30Z"/>
-    <path fill="#1f1a12" stroke="#1f1a12" stroke-width=".3" stroke-linejoin="round" d="M52.5,5L37,20L51,30Z"/>
-    <path fill="#dccba6" stroke="#dccba6" stroke-width=".3" stroke-linejoin="round" d="M14.8,11.5L22.6,19.6L15.6,24.2Z"/>
-    <path fill="#c2ab7d" stroke="#c2ab7d" stroke-width=".3" stroke-linejoin="round" d="M49.2,11.5L41.4,19.6L48.4,24.2Z"/>
-    <path fill="#4a3d27" stroke="#4a3d27" stroke-width=".3" stroke-linejoin="round" d="M13,30L27,20L32,17.5L32,31L25,29.5L18.5,31.5Z"/>
-    <path fill="#332a1b" stroke="#332a1b" stroke-width=".3" stroke-linejoin="round" d="M51,30L37,20L32,17.5L32,31L39,29.5L45.5,31.5Z"/>
-    <path fill="#332a1b" stroke="#332a1b" stroke-width=".3" stroke-linejoin="round" d="M13,30L18.5,31.5L16,41.5L7.5,41Z"/>
-    <path fill="#1f1a12" stroke="#1f1a12" stroke-width=".3" stroke-linejoin="round" d="M51,30L45.5,31.5L48,41.5L56.5,41Z"/>
-    <path fill="#f3e8d0" stroke="#f3e8d0" stroke-width=".3" stroke-linejoin="round" d="M19,30.8L25.4,26.6L29,33.4L27.4,35.6Z"/>
-    <path fill="#dccba6" stroke="#dccba6" stroke-width=".3" stroke-linejoin="round" d="M45,30.8L38.6,26.6L35,33.4L36.6,35.6Z"/>
-    <path fill="#fffaf0" stroke="#fffaf0" stroke-width=".3" stroke-linejoin="round" d="M18.5,31.5L27.4,35.6L28.4,43L23,51.5L16,41.5Z"/>
-    <path fill="#f3e8d0" stroke="#f3e8d0" stroke-width=".3" stroke-linejoin="round" d="M45.5,31.5L36.6,35.6L35.6,43L41,51.5L48,41.5Z"/>
-    <path fill="#dccba6" stroke="#dccba6" stroke-width=".3" stroke-linejoin="round" d="M7.5,41L16,41.5L23,51.5L14.5,50.2Z"/>
-    <path fill="#c2ab7d" stroke="#c2ab7d" stroke-width=".3" stroke-linejoin="round" d="M56.5,41L48,41.5L41,51.5L49.5,50.2Z"/>
-    <path fill="#4a3d27" stroke="#4a3d27" stroke-width=".3" stroke-linejoin="round" d="M27.4,35.6L29,33.4L32,38L32,46L28.4,43Z"/>
-    <path fill="#332a1b" stroke="#332a1b" stroke-width=".3" stroke-linejoin="round" d="M36.6,35.6L35,33.4L32,38L32,46L35.6,43Z"/>
-    <path fill="#f3e8d0" stroke="#f3e8d0" stroke-width=".3" stroke-linejoin="round" d="M28.4,43L32,46L32,59.5L26.6,56.5L23,51.5Z"/>
-    <path fill="#dccba6" stroke="#dccba6" stroke-width=".3" stroke-linejoin="round" d="M35.6,43L32,46L32,59.5L37.4,56.5L41,51.5Z"/>
-    <path fill="#332a1b" stroke="#332a1b" stroke-width=".3" stroke-linejoin="round" d="M25,29.5L32,24L32,40L29,33.4Z"/>
-    <path fill="#1f1a12" stroke="#1f1a12" stroke-width=".3" stroke-linejoin="round" d="M39,29.5L32,24L32,40L35,33.4Z"/>
-    <path fill="#15120c" stroke="#15120c" stroke-width=".3" stroke-linejoin="round" d="M27.8,45.4L32,44L32,51L29.4,49Z"/>
-    <path fill="#15120c" stroke="#15120c" stroke-width=".3" stroke-linejoin="round" d="M36.2,45.4L32,44L32,51L34.6,49Z"/>
-    <path fill="#15120c" stroke="#15120c" stroke-width=".3" stroke-linejoin="round" d="M31.5,50.5L32,50.5L32,55L31.5,55Z"/>
-    <path fill="#15120c" stroke="#15120c" stroke-width=".3" stroke-linejoin="round" d="M32.5,50.5L32,50.5L32,55L32.5,55Z"/>
-    <path fill="#15120c" stroke="#15120c" stroke-width=".3" stroke-linejoin="round" d="M27.2,54.2L32,54.4L32,55.4L28.3,55.4Z"/>
-    <path fill="#15120c" stroke="#15120c" stroke-width=".3" stroke-linejoin="round" d="M36.8,54.2L32,54.4L32,55.4L35.7,55.4Z"/>
-    <path fill="#15120c" stroke="#15120c" stroke-width=".3" stroke-linejoin="round" d="M17.8,34L27,37L23.4,39.8L20,38.2Z"/>
-    <path fill="#15120c" stroke="#15120c" stroke-width=".3" stroke-linejoin="round" d="M46.2,34L37,37L40.6,39.8L44,38.2Z"/>
-    <circle cx="22.6" cy="37.3" r="1.75" fill="#8fd8ee"/><circle cx="22.6" cy="37.3" r=".75" fill="#15120c"/>
-    <circle cx="41.4" cy="37.3" r="1.75" fill="#8fd8ee"/><circle cx="41.4" cy="37.3" r=".75" fill="#15120c"/>
-    </g>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="t"><rect width="64" height="64" rx="16"/></clipPath><g clip-path="url(#t)">
+<path fill="#eeb93a" d="M0 0h64v64H0z"/>
+<path fill="#ffe08a" d="M0,0 64,0 0,30Z"/>
+<path fill="#f6c94f" d="M64,0 64,26 0,30Z"/>
+<path fill="#eeb93a" d="M0,30 64,26 0,64Z"/>
+<path fill="#d9992a" d="M64,26 64,64 0,64Z"/>
+<rect x="21" y="6.5" width="6" height="9" rx="1.6" fill="#1b1813"/>
+<rect x="21" y="48.5" width="6" height="9" rx="1.6" fill="#1b1813"/>
+<rect x="6.5" y="21" width="9" height="6" rx="1.6" fill="#1b1813"/>
+<rect x="48.5" y="21" width="9" height="6" rx="1.6" fill="#1b1813"/>
+<rect x="29" y="6.5" width="6" height="9" rx="1.6" fill="#1b1813"/>
+<rect x="29" y="48.5" width="6" height="9" rx="1.6" fill="#1b1813"/>
+<rect x="6.5" y="29" width="9" height="6" rx="1.6" fill="#1b1813"/>
+<rect x="48.5" y="29" width="9" height="6" rx="1.6" fill="#1b1813"/>
+<rect x="37" y="6.5" width="6" height="9" rx="1.6" fill="#1b1813"/>
+<rect x="37" y="48.5" width="6" height="9" rx="1.6" fill="#1b1813"/>
+<rect x="6.5" y="37" width="9" height="6" rx="1.6" fill="#1b1813"/>
+<rect x="48.5" y="37" width="9" height="6" rx="1.6" fill="#1b1813"/>
+<path fill="#2b261e" d="M17 12h30l5 5v30l-5 5H17l-5-5V17z"/>
+<path fill="#4a4336" d="M17,12 47,12 44,18 20,18Z"/>
+<path fill="#3a342a" d="M47,12 52,17 46,20 44,18Z"/>
+<path fill="#2b261e" d="M52,17 52,47 46,44 46,20Z"/>
+<path fill="#1f1b15" d="M52,47 47,52 44,46 46,44Z"/>
+<path fill="#14110d" d="M47,52 17,52 20,46 44,46Z"/>
+<path fill="#1a1712" d="M17,52 12,47 18,44 20,46Z"/>
+<path fill="#2a251d" d="M12,47 12,17 18,20 18,44Z"/>
+<path fill="#5b5242" d="M12,17 17,12 20,18 18,20Z"/>
+<path fill="#0d1518" d="M20,18 44,18 46,20 46,44 44,46 20,46 18,44 18,20Z"/>
+<path fill="#16252b" d="M20,18 44,18 18,40 18,20Z"/>
+<path fill="none" stroke="#ffd45e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="M23.4 25.2L30.4 32L23.4 38.8"/>
+<path fill="none" stroke="#8fe0ff" stroke-width="4.4" stroke-linecap="round" d="M34.4 39H40.8"/>
+</g></svg>
