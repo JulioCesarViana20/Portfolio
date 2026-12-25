@@ -34,7 +34,7 @@ const profile = {
   resume: "",
   social: {
     github: "https://github.com/JulioCesarViana20",
-    linkedin: "https://www.linkedin.com/in/julio-cesar-582632360/",
+    linkedin: "https://www.linkedin.com/in/juliocesarvianadev/",
     instagram: "https://www.instagram.com/julio_3zar/",
     email: "juliotech520@gmail.com",
     whatsapp:
@@ -300,7 +300,7 @@ const timeline = [
 const contacts = [
   { key: "email", label: "E-mail", value: profile.social.email, href: `mailto:${profile.social.email}` },
   { key: "whatsapp", label: "WhatsApp", value: "Enviar mensagem", href: profile.social.whatsapp },
-  { key: "linkedin", label: "LinkedIn", value: "julio-cesar-582632360", href: profile.social.linkedin },
+  { key: "linkedin", label: "LinkedIn", value: "juliocesarvianadev", href: profile.social.linkedin },
   { key: "github", label: "GitHub", value: "JulioCesarViana20", href: profile.social.github },
   { key: "instagram", label: "Instagram", value: "@julio_3zar", href: profile.social.instagram }
 ];
