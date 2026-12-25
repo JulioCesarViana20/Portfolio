@@ -48,8 +48,8 @@
   --shadow-lg: 0 28px 60px -28px rgb(60 44 10 / 0.3);
   --shadow-float: 0 1px 2px rgb(27 24 19 / 0.08), 0 12px 32px -12px rgb(60 44 10 / 0.3);
   --scene-opacity: 0.9;
-  --photo-glow: #fbe9b7;
-  --photo-edge: #d9a93a;
+  --photo-glow: #ffffff;
+  --photo-edge: #e9e4d8;
 
   --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -889,7 +889,7 @@ section[id] {
 }
 
 /* Retrato recortado (fundo transparente): a moldura corta o topo e os lados da
-   foto, e o fundo dourado acompanha o tema. */
+   foto. O fundo é neutro no tema claro e dourado no escuro. */
 .hero__photo {
   aspect-ratio: 4 / 5;
   overflow: hidden;

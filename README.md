@@ -64,7 +64,7 @@ Os arquivos originais (fotos, capturas) ficam em `originais/`, que está no
 em WebP:
 
 - `julio-cesar-retrato-480.webp` e `julio-cesar-retrato-800.webp`: retrato com o fundo
-  removido. A moldura e o fundo dourado vêm do CSS (`.hero__photo`) e mudam com o tema.
+  removido. A moldura e o fundo vêm do CSS (`.hero__photo`): neutro no tema claro, dourado no escuro.
 - `favicon.svg`: emblema do husky em facetas, desenho original. É o ícone da aba e a marca
   do menu; `apple-touch-icon.png` e `og-image.jpg` usam a mesma arte.
 - `fixflow-painel.webp`: recorte do painel da landing do FixFlow (dados fictícios).
