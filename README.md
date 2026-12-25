@@ -23,7 +23,7 @@ js/fx/css-anim.js     versão leve das animações (celular/aparelho fraco), sem
 js/fx/*.js            títulos em letras, cards, cursor/magnetismo, esfera de tecnologias
 vendor/three/         three.js 0.186.1 + passes de bloom (ver vendor/three/README.md)
 assets/fonts/         Inter (woff2, licença OFL)
-assets/images/        imagens em WebP, og-image.png, favicon
+assets/images/        imagens em WebP, og-image.jpg, favicon
 .nojekyll             o Pages serve os arquivos como estão
 CNAME                 domínio do GitHub Pages; não remover
 ```
@@ -55,7 +55,7 @@ então HTML dentro das strings aparece como texto.
 
 Nome, cargo, resumo, disponibilidade e contatos também estão escritos no `index.html`
 (para quem navega sem JavaScript e para buscadores). Quando mudar esses campos no
-`data.js`, atualize o HTML, a `meta description`, o JSON-LD e a `og-image.png`.
+`data.js`, atualize o HTML, a `meta description`, o JSON-LD e a `og-image.jpg`.
 
 ### Imagens
 
@@ -63,8 +63,10 @@ Os arquivos originais (fotos, capturas) ficam em `originais/`, que está no
 `.gitignore` e não vai para o site. Em `assets/images/` entram só as versões tratadas,
 em WebP:
 
-- `julio-cesar-480.webp` e `julio-cesar-800.webp`: retrato com o fundo removido e a base
-  esfumada no próprio canal alfa (sem moldura no CSS).
+- `julio-cesar-retrato-480.webp` e `julio-cesar-retrato-800.webp`: retrato com o fundo
+  removido. A moldura e o fundo vêm do CSS (`.hero__photo`): neutro no tema claro, dourado no escuro.
+- `favicon.svg`: emblema do husky em facetas, desenho original. É o ícone da aba e a marca
+  do menu; `apple-touch-icon.png` e `og-image.jpg` usam a mesma arte.
 - `fixflow-painel.webp`: recorte do painel da landing do FixFlow (dados fictícios).
 
 Para trocar uma imagem de projeto, atualize `image` no `data.js` com `src`, `width` e

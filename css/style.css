@@ -48,6 +48,8 @@
   --shadow-lg: 0 28px 60px -28px rgb(60 44 10 / 0.3);
   --shadow-float: 0 1px 2px rgb(27 24 19 / 0.08), 0 12px 32px -12px rgb(60 44 10 / 0.3);
   --scene-opacity: 0.9;
+  --photo-glow: #ffffff;
+  --photo-edge: #e9e4d8;
 
   --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -120,6 +122,8 @@
   --shadow-lg: 0 30px 70px -30px rgb(0 0 0 / 0.8);
   --shadow-float: 0 1px 2px rgb(0 0 0 / 0.5), 0 14px 34px -12px rgb(0 0 0 / 0.75);
   --scene-opacity: 1;
+  --photo-glow: #d9a441;
+  --photo-edge: #3a2a0e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -151,6 +155,8 @@
     --shadow-lg: 0 30px 70px -30px rgb(0 0 0 / 0.8);
     --shadow-float: 0 1px 2px rgb(0 0 0 / 0.5), 0 14px 34px -12px rgb(0 0 0 / 0.75);
     --scene-opacity: 1;
+    --photo-glow: #d9a441;
+    --photo-edge: #3a2a0e;
   }
 }
 
@@ -508,12 +514,13 @@ section[id] {
   flex: none;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: var(--btn-bg);
-  color: var(--on-btn);
-  font-size: 0.9375rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  overflow: hidden;
+  border-radius: 0.875rem;
+}
+
+.brand img {
+  width: 100%;
+  height: 100%;
 }
 
 .site-nav {
@@ -881,20 +888,25 @@ section[id] {
   opacity: 0;
 }
 
-/* Retrato recortado (fundo transparente, base já esfumada no próprio WebP):
-   sem moldura, a rede 3D aparece em volta. */
+/* Retrato recortado (fundo transparente): a moldura corta o topo e os lados da
+   foto. O fundo é neutro no tema claro e dourado no escuro. */
 .hero__photo {
   aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: calc(var(--radius-l) * 1.5);
+  background: radial-gradient(circle at 50% 34%, var(--photo-glow), var(--photo-edge) 78%);
+  box-shadow: var(--shadow-lg);
 }
 
 .hero__photo img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  object-fit: cover;
+  object-position: center top;
 }
 
-/* Fica sob o retrato, por cima da parte já esfumada da camisa. */
+/* Fica sob o retrato, sobreposto à borda de baixo da moldura. */
 .hero__status {
   position: relative;
   display: flex;
@@ -902,7 +914,7 @@ section[id] {
   gap: 0.75rem;
   width: fit-content;
   max-width: 100%;
-  margin: calc(-1 * var(--space-2xl)) auto 0;
+  margin: calc(-1 * var(--space-l)) auto 0;
   padding: var(--space-s) var(--space-m);
   border: 1px solid var(--border);
   border-radius: var(--radius-m);

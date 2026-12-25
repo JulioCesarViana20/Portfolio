@@ -25,8 +25,8 @@ const profile = {
     { value: "3", label: "projetos com pagamento integrado (Mercado Pago)" }
   ],
   photo: {
-    src: "assets/images/julio-cesar-800.webp",
-    srcset: "assets/images/julio-cesar-480.webp 480w, assets/images/julio-cesar-800.webp 800w",
+    src: "assets/images/julio-cesar-retrato-800.webp",
+    srcset: "assets/images/julio-cesar-retrato-480.webp 480w, assets/images/julio-cesar-retrato-800.webp 800w",
     width: 800,
     height: 1000
   },
@@ -49,7 +49,7 @@ const skillGroups = [
   },
   {
     title: "Já usei",
-    items: ["Express", "Vite", "Mercado Pago", "Resend", "Groq", "API do Claude", "Render", "Python", "MySQL"]
+    items: ["Express", "Vite", "Mercado Pago", "Resend", "Groq", "API do Claude", "Render", "PostgreSQL", "Python", "MySQL"]
   },
   {
     title: "Estudando",
@@ -121,22 +121,54 @@ const projects = [
   {
     title: "Tuba Brasil",
     featured: false,
-    status: "",
-    year: "",
-    role: "",
+    status: "No ar",
+    year: "2026",
+    role: "Criador. Código desenvolvido com Claude Code.",
     description:
-      "Loja de camisas com catálogo, carrinho e pagamento pelo Mercado Pago, mais um painel administrativo para gerenciar os produtos.",
+      "Loja de camisetas com conta de cliente, carrinho, pagamento e um painel para o dono cuidar de produtos e pedidos.",
     highlights: [
-      "Pagamento por Checkout Pro e Pix via API do Mercado Pago",
-      "Painel admin com login e sessão em cookie HttpOnly",
+      "Pix com QR Code na própria loja e Checkout Pro, pelo Mercado Pago",
+      "Produtos, clientes e pedidos em PostgreSQL",
+      "Senhas com hash scrypt, sessões assinadas e limite de tentativas no login",
+      "Tubarão 3D interativo em WebGL puro, feito a partir da arte da marca",
       "Servidor em Node.js sem framework, com testes em node:test"
     ],
-    technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Mercado Pago"],
-    image: { src: "assets/images/tuba-brasil.webp", width: 573, height: 324 },
-    github: "https://github.com/JulioCesarViana20/Tuba-Brasil",
-    privateCode: false,
+    technologies: ["JavaScript", "Node.js", "PostgreSQL", "Mercado Pago", "WebGL", "Render"],
+    image: {
+      src: "assets/images/tuba-brasil-loja.webp",
+      width: 1146,
+      height: 648,
+      alt: "Página inicial da loja Tuba Brasil, com o tubarão 3D da marca e as camisetas à venda"
+    },
+    github: "",
+    privateCode: true,
     demo: "https://tuba-brasil.onrender.com/",
-    demoNote: "Hospedado no plano gratuito do Render: a primeira abertura pode levar uns 30 segundos."
+    demoNote: "Hospedado no plano gratuito do Render: a primeira abertura pode levar cerca de um minuto."
+  },
+  {
+    title: "Inglês Sem Fronteiras",
+    featured: false,
+    status: "Em desenvolvimento",
+    year: "2026",
+    role: "Criador. Código desenvolvido com Claude Code.",
+    description:
+      "Novo site para uma escola de inglês de Goiânia, com portais para alunos, responsáveis e equipe.",
+    highlights: [
+      "Site público com pré-matrícula e teste de nível",
+      "Portais do aluno, do cliente e da escola com um só login",
+      "Contas criadas só pela equipe, com convite por e-mail"
+    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Resend", "Vercel"],
+    image: {
+      src: "assets/images/ingles-sem-fronteiras.webp",
+      width: 1146,
+      height: 648,
+      alt: "Página inicial do novo site da escola Inglês Sem Fronteiras"
+    },
+    github: "",
+    privateCode: true,
+    demo: "https://ingles-sem-fronteiras.vercel.app/",
+    demoNote: "Versão de demonstração: ainda não é o site oficial da escola."
   },
   {
     title: "PDFtransformer",
@@ -244,9 +276,24 @@ const certificates = [
 
 const timeline = [
   {
+    year: "2023",
+    title: "Primeiros passos na programação",
+    description: "Curso na Ctrl+Play: criação de jogos e noções básicas de programação."
+  },
+  {
+    year: "2025",
+    title: "Certificados da DIO",
+    description: "Lógica de Programação e JavaScript."
+  },
+  {
     year: "2026",
     title: "Lançamento do FixFlow",
     description: "SaaS de gestão para pequenas empresas, em produção."
+  },
+  {
+    year: "2026",
+    title: "Lojas e sites para outros negócios",
+    description: "Connect Life, Tuba Brasil e o novo site da escola Inglês Sem Fronteiras."
   }
 ];
 
