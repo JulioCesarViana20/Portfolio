@@ -30,18 +30,12 @@ const fxConfig = {
     dark: {
       background: "#0d0c0a",
       particleA: "#f2c14e",
-      particleB: "#d99a2b",
-      object: "#d9a514",
-      objectDeep: "#3d2904",
-      rim: "#fff1c2"
+      particleB: "#d99a2b"
     },
     light: {
       background: "#f8f5ee",
       particleA: "#8a6400",
-      particleB: "#c99a1c",
-      object: "#d9a514",
-      objectDeep: "#6b4d00",
-      rim: "#fff6d8"
+      particleB: "#c99a1c"
     }
   },
 
@@ -62,20 +56,6 @@ const fxConfig = {
     ease: 3.2 // suavidade (maior = acompanha mais rápido)
   },
 
-  // Objeto central do hero (shader próprio).
-  heroObject: {
-    detail: { high: 32, low: 12 }, // subdivisões do icosaedro (custo cresce ao quadrado)
-    sizeFactor: 0.48, // raio em relação ao tamanho da foto
-    noiseScale: 1.05, // tamanho das ondulações
-    noiseSpeed: 0.22, // velocidade da deformação
-    distortion: 0.17, // amplitude da deformação
-    mouseDistortion: 0.16, // quanto o mouse "puxa" a superfície
-    rotationSpeed: 0.12,
-    fresnel: 2.6, // brilho na borda (maior = borda mais fina)
-    rimStrength: 0.55, // intensidade do brilho na borda
-    scrollSpin: 1.6 // giro extra conforme o hero sai da tela
-  },
-
   // Bloom (pós-processamento) — só na versão "high".
   bloom: {
     enabled: true,
@@ -92,19 +72,18 @@ const fxConfig = {
    *   speed:   multiplicador da animação
    *   mix:     0 = cor A, 1 = cor B
    *   fog:     neblina (some ao longe)
-   *   object:  0..1 presença do objeto do hero
    *   bloom:   multiplicador do bloom
    *   tilt:    inclinação da câmera (radianos)
    */
   climates: {
-    hero: { density: 0.95, speed: 1, mix: 0.25, fog: 0.012, object: 1, bloom: 1, tilt: 0 },
-    about: { density: 0.45, speed: 0.55, mix: 0.4, fog: 0.02, object: 0, bloom: 0.5, tilt: 0.04 },
-    skills: { density: 0.65, speed: 0.8, mix: 0.75, fog: 0.016, object: 0, bloom: 0.7, tilt: -0.05 },
-    projects: { density: 0.8, speed: 1.35, mix: 0.3, fog: 0.012, object: 0, bloom: 0.9, tilt: 0.06 },
-    experience: { density: 0.55, speed: 0.7, mix: 0.6, fog: 0.028, object: 0, bloom: 0.6, tilt: -0.03 },
-    certificates: { density: 0.5, speed: 0.6, mix: 0.45, fog: 0.022, object: 0, bloom: 0.5, tilt: 0.02 },
-    timeline: { density: 0.6, speed: 0.75, mix: 0.85, fog: 0.03, object: 0, bloom: 0.6, tilt: -0.05 },
-    contact: { density: 0.9, speed: 0.9, mix: 0.15, fog: 0.01, object: 0, bloom: 1, tilt: 0 }
+    hero: { density: 0.95, speed: 1, mix: 0.25, fog: 0.012, bloom: 1, tilt: 0 },
+    about: { density: 0.45, speed: 0.55, mix: 0.4, fog: 0.02, bloom: 0.5, tilt: 0.04 },
+    skills: { density: 0.65, speed: 0.8, mix: 0.75, fog: 0.016, bloom: 0.7, tilt: -0.05 },
+    projects: { density: 0.8, speed: 1.35, mix: 0.3, fog: 0.012, bloom: 0.9, tilt: 0.06 },
+    experience: { density: 0.55, speed: 0.7, mix: 0.6, fog: 0.028, bloom: 0.6, tilt: -0.03 },
+    certificates: { density: 0.5, speed: 0.6, mix: 0.45, fog: 0.022, bloom: 0.5, tilt: 0.02 },
+    timeline: { density: 0.6, speed: 0.75, mix: 0.85, fog: 0.03, bloom: 0.6, tilt: -0.05 },
+    contact: { density: 0.9, speed: 0.9, mix: 0.15, fog: 0.01, bloom: 1, tilt: 0 }
   },
   climateEase: 1.6, // velocidade da transição entre climas
 

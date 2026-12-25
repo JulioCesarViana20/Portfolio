@@ -94,7 +94,6 @@ Não há build.
 | Efeito | Onde |
 | --- | --- |
 | Cena WebGL em tela cheia atrás do site: partículas em profundidade, câmera que avança com o scroll e muda de "clima" por seção | `js/fx/scene-worker.js` |
-| Objeto do hero com shader próprio (ruído simplex, fresnel, iluminação), atrás do retrato, reagindo a mouse e scroll | `js/fx/scene-worker.js` |
 | Bloom leve (só desktop) | `vendor/three/addons/` |
 | Títulos entrando letra a letra em 3D | `js/fx/main.js` (GSAP) / `js/fx/css-anim.js` |
 | Experiência e linha do tempo surgindo do fundo em perspectiva | idem |
@@ -110,7 +109,6 @@ Tudo fica em `js/fx-config.js`, com comentário em cada campo. Os mais usados:
 
 - `particles.count` (high/low), `particles.size`, `particles.twinkle`: densidade e brilho do fundo.
 - `climates`: o clima de cada seção (densidade, velocidade, cor, neblina, bloom).
-- `heroObject.distortion`, `noiseSpeed`, `sizeFactor`, `rimStrength`: forma e brilho do objeto.
 - `bloom.strength` / `bloom.threshold` (e `bloom.enabled: false` desliga).
 - `colors.dark` / `colors.light`: cores da cena em cada tema.
 - `titles`, `depth`, `cards`, `sphere`, `cursor`, `magnetic`, `scroll`, `preloader`.
@@ -121,7 +119,7 @@ Para ver uma versão específica, use na URL: `?fx=high`, `?fx=low` ou `?fx=stat
 
 - **high** (desktop com mouse): tudo, inclusive bloom, Lenis, cursor e magnetismo.
 - **low** (toque, tela < 768 px ou aparelho fraco: < 4 GB de memória, < 4 núcleos,
-  Save-Data ou 2G): menos partículas, objeto mais simples, sem pós-processamento,
+  Save-Data ou 2G): menos partículas, sem pós-processamento,
   `devicePixelRatio` até 1,5. As animações de entrada são feitas em CSS
   (`js/fx/css-anim.js`) e o GSAP nem é baixado.
 - **Sem WebGL / sem `OffscreenCanvas`** (Safari < 17) ou se o contexto cair: fica a rede
@@ -136,7 +134,7 @@ Para ver uma versão específica, use na URL: `?fx=high`, `?fx=low` ou `?fx=stat
 ### Testar
 
 1. `npx serve .` (ou `python -m http.server 5500`) e abra o endereço.
-2. Desktop: role a página inteira (clima muda por seção), passe o mouse no objeto do hero,
+2. Desktop: role a página inteira (clima muda por seção), passe o mouse
    nos cards e nos botões, arraste a esfera em Habilidades, troque o tema.
 3. Celular: DevTools > modo dispositivo (360 px) ou `?fx=low`.
 4. Sem efeitos: ative "Emular prefers-reduced-motion" no DevTools (Rendering) ou `?fx=static`.

@@ -10,8 +10,6 @@ export function startScene({ config, tier }) {
   return new Promise((resolve, reject) => {
     const root = document.documentElement;
     const sections = Array.from(document.querySelectorAll("main section[id]"));
-    const photo = document.querySelector(".hero__photo");
-    const hero = document.getElementById("hero");
     const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
     const canvas = document.createElement("canvas");
@@ -23,7 +21,7 @@ export function startScene({ config, tier }) {
     let offscreen;
     try {
       offscreen = canvas.transferControlToOffscreen();
-      worker = new Worker(new URL("./scene-worker.js", import.meta.url), { type: "module" });
+      worker = new Worker(new URL("./scene-worker.js?v=2", import.meta.url), { type: "module" });
     } catch (error) {
       canvas.remove();
       reject(error);
@@ -50,18 +48,7 @@ export function startScene({ config, tier }) {
     function measure() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const scroll = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-      let heroInfo = null;
-      if (photo && hero) {
-        const box = photo.getBoundingClientRect();
-        const heroBox = hero.getBoundingClientRect();
-        heroInfo = {
-          cx: box.left + box.width / 2,
-          cy: box.top + box.height / 2,
-          size: Math.max(box.width, box.height),
-          visible: Math.min(Math.max(heroBox.bottom / Math.max(heroBox.height, 1), 0), 1)
-        };
-      }
-      return { scroll, section: sectionAtCenter(), hero: heroInfo };
+      return { scroll, section: sectionAtCenter() };
     }
 
     function flush() {
